@@ -1096,10 +1096,6 @@
 
     .chapter-card {
       position: relative;
-      display: grid;
-      grid-template-columns: 1.04fr 1fr;
-      gap: 40px;
-      align-items: center;
       background: var(--white);
       border: none;
       border-radius: var(--radius-md);
@@ -1108,12 +1104,10 @@
       overflow: hidden;
     }
 
-    .chapter-card.reverse {
-      grid-template-columns: 1fr 1.04fr;
-    }
-
-    .chapter-card.reverse .chapter-media {
-      order: 2;
+    .chapter-card::after {
+      content: "";
+      display: table;
+      clear: both;
     }
 
     .chapter-watermark {
@@ -1127,16 +1121,25 @@
       color: rgba(182, 139, 68, 0.13);
       pointer-events: none;
       user-select: none;
-    }
-
-    .chapter-card.reverse .chapter-watermark {
-      right: auto;
-      left: 26px;
+      z-index: 0;
     }
 
     .chapter-media {
+      position: relative;
+      z-index: 1;
       cursor: zoom-in;
       transition: transform 0.3s var(--ease-museum), box-shadow 0.3s ease;
+      width: 44%;
+    }
+
+    .chapter-media.media-right {
+      float: right;
+      margin: 4px 0 24px 36px;
+    }
+
+    .chapter-media.media-left {
+      float: left;
+      margin: 4px 36px 24px 0;
     }
 
     .chapter-media:hover {
@@ -1155,6 +1158,7 @@
       aspect-ratio: 16 / 10;
       object-fit: cover;
       transition: transform 0.6s var(--ease-museum);
+      display: block;
     }
 
     .chapter-media:hover img {
@@ -1189,9 +1193,10 @@
       white-space: nowrap;
     }
 
-    .chapter-body {
+    .chapter-header {
       position: relative;
       z-index: 1;
+      margin-bottom: 14px;
     }
 
     .chapter-index {
@@ -1221,26 +1226,28 @@
     }
 
     .chapter-intro {
-      font-size: 14px;
+      position: relative;
+      z-index: 1;
+      font-size: 14.2px;
       color: var(--ink-secondary);
       line-height: 1.8;
-      margin: 14px 0 18px;
+      margin-bottom: 18px;
     }
 
     .chapter-points {
+      position: relative;
+      z-index: 1;
       list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
       margin-bottom: 20px;
     }
 
     .chapter-points li {
       position: relative;
-      padding-left: 16px;
+      padding-left: 18px;
       font-size: 13.8px;
       color: var(--ink);
-      line-height: 1.7;
+      line-height: 1.72;
+      margin-bottom: 12px;
     }
 
     .chapter-points li::before {
@@ -1252,6 +1259,13 @@
       height: 6px;
       background: var(--gold);
       transform: rotate(45deg);
+    }
+
+    .chapter-footer {
+      clear: both;
+      position: relative;
+      z-index: 1;
+      padding-top: 6px;
     }
 
     /* Expandable Curatorial Drawer */
@@ -1851,9 +1865,13 @@
       .strata-column-wrap { position: static; }
       .strata-detail-grid { grid-template-columns: 1fr; }
       .timeline-track { grid-template-columns: 1fr; }
-      .chapter-card,
-      .chapter-card.reverse { grid-template-columns: 1fr; padding: 26px; gap: 24px; }
-      .chapter-card.reverse .chapter-media { order: 0; }
+      .chapter-card { padding: 24px; }
+      .chapter-media.media-right,
+      .chapter-media.media-left {
+        float: none;
+        width: 100%;
+        margin: 0 0 18px 0;
+      }
       .atlas-grid { grid-template-columns: 1fr; }
     }
 
@@ -4158,10 +4176,17 @@
       `).join('');
 
       chaptersListEl.innerHTML = CHAPTERS_DATA.map((ch, idx) => `
-        <article class="chapter-card ${idx % 2 === 1 ? 'reverse' : ''} reveal" id="chapter-${ch.num}">
+        <article class="chapter-card reveal" id="chapter-${ch.num}">
           <div class="chapter-watermark" aria-hidden="true">${ch.num}</div>
 
-          <div class="mat-frame chapter-media" data-lightbox-index="${idx}" role="button" tabindex="0" aria-label="点击放大预览：${ch.caption}">
+          <div class="chapter-header">
+            <div class="chapter-index">CHAPTER ${ch.num} / 08</div>
+            <h3 class="chapter-title">${keep(ch.title)}</h3>
+            <div class="chapter-subtitle">${ch.subtitle}</div>
+            <div class="badge-row">${renderBadges(ch.badges)}</div>
+          </div>
+
+          <div class="mat-frame chapter-media ${idx % 2 === 1 ? 'media-left' : 'media-right'}" data-lightbox-index="${idx}" role="button" tabindex="0" aria-label="点击放大预览：${ch.caption}">
             <div class="chapter-media-imgbox">
               <img src="${IMG[ch.imgKey]}" alt="${ch.caption}" class="${imgClass(ch.imgKey)}" loading="lazy" />
             </div>
@@ -4174,16 +4199,12 @@
             </div>
           </div>
 
-          <div class="chapter-body">
-            <div class="chapter-index">CHAPTER ${ch.num} / 08</div>
-            <h3 class="chapter-title">${keep(ch.title)}</h3>
-            <div class="chapter-subtitle">${ch.subtitle}</div>
-            <div class="badge-row">${renderBadges(ch.badges)}</div>
-            <p class="chapter-intro">${ch.intro}</p>
-            <ul class="chapter-points">
-              ${ch.points.map(pt => `<li>${pt}</li>`).join('')}
-            </ul>
+          <p class="chapter-intro">${ch.intro}</p>
+          <ul class="chapter-points">
+            ${ch.points.map(pt => `<li>${pt}</li>`).join('')}
+          </ul>
 
+          <div class="chapter-footer">
             <button class="drawer-toggle" type="button" aria-expanded="false" aria-controls="drawer-${ch.num}">
               <span>展开【展陈执行方案】与【核心考证提要】</span>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
