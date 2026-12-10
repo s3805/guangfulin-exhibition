@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>广富林的前世今生 · 学术考证修订版图文读本</title>
+  <style>
+    :root {
+      --paper: #F7F3EA;
+      --white: #FCFBF7;
+      --ink: #1E272C;
+      --ink-sub: #445158;
+      --ink-muted: #6C787E;
+      --terracotta: #8E3F26;
+      --celadon: #2F554D;
+      --gold: #A87F3A;
+      --border: #DFD6C5;
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: "SF Mono", "Menlo", monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #ECE6D9;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(252, 251, 247, 0.96);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      backdrop-filter: blur(8px);
+    }
+
+    .toolbar-info {
+      font-size: 13px;
+      color: var(--ink-sub);
+    }
+
+    .toolbar-info strong {
+      color: var(--ink);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--celadon);
+      background: var(--celadon);
+      color: #FFFFFF;
+      padding: 8px 18px;
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--celadon);
+    }
+
+    .book-sheet {
+      max-width: 920px;
+      margin: 28px auto 64px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 40px rgba(30, 39, 44, 0.08);
+      padding: 52px 58px 68px;
+    }
+
+    /* Cover */
+    .cover {
+      padding-bottom: 36px;
+      border-bottom: 2px solid var(--ink);
+      margin-bottom: 44px;
+    }
+
+    .kicker {
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      color: var(--terracotta);
+      font-weight: 600;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .cover-title {
+      font-family: var(--font-serif);
+      font-size: 46px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1.18;
+      margin-bottom: 12px;
+    }
+
+    .cover-sub {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      color: var(--celadon);
+      margin-bottom: 24px;
+    }
+
+    .cover-hero {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      padding: 6px;
+      background: var(--paper);
+      margin-bottom: 24px;
+      display: block;
+    }
+
+    .cover-lead {
+      font-size: 15px;
+      color: var(--ink-sub);
+      text-align: justify;
+      margin-bottom: 26px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .stat-box {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      padding: 14px 14px 12px;
+    }
+
+    .stat-num {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--terracotta);
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .stat-note {
+      font-size: 11.5px;
+      color: var(--ink-sub);
+      line-height: 1.5;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .badge {
+      font-size: 11.5px;
+      padding: 2px 9px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--ink-sub);
+      font-weight: 500;
+    }
+
+    .badge-arch { color: #8E3F26; border-color: rgba(142, 63, 38, 0.35); background: rgba(142, 63, 38, 0.07); }
+    .badge-geo  { color: #2B524A; border-color: rgba(43, 82, 74, 0.35); background: rgba(43, 82, 74, 0.07); }
+    .badge-doc  { color: #7E5D20; border-color: rgba(126, 93, 32, 0.38); background: rgba(182, 139, 68, 0.12); }
+    .badge-hypo { color: #5C5549; border-color: rgba(92, 85, 73, 0.30); background: rgba(92, 85, 73, 0.08); }
+    .badge-legend { color: #6B4B6B; border-color: rgba(107, 75, 107, 0.30); background: rgba(107, 75, 107, 0.07); }
+    .badge-modern { color: #365061; border-color: rgba(54, 80, 97, 0.30); background: rgba(54, 80, 97, 0.07); }
+
+    /* Part headers */
+    .part-head {
+      margin: 48px 0 24px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--ink);
+      break-before: page;
+      page-break-before: always;
+    }
+
+    .part-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      color: var(--terracotta);
+      font-weight: 600;
+    }
+
+    .part-title {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .part-lead {
+      font-size: 13.8px;
+      color: var(--ink-sub);
+      margin-top: 6px;
+    }
+
+    /* Cards & blocks */
+    .card {
+      border: 1px solid var(--border);
+      background: var(--white);
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      border-radius: 3px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .card-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--terracotta);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .meta-line {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .prose {
+      font-size: 14px;
+      color: var(--ink-sub);
+      text-align: justify;
+      margin-bottom: 10px;
+    }
+
+    .prose strong { color: var(--ink); }
+
+    .bullet-list {
+      margin: 8px 0 12px 18px;
+    }
+
+    .bullet-list li {
+      font-size: 13.8px;
+      color: var(--ink-sub);
+      margin-bottom: 7px;
+      text-align: justify;
+    }
+
+    .bullet-list li strong { color: var(--ink); }
+
+    .callout {
+      background: var(--paper);
+      border-left: 3px solid var(--celadon);
+      padding: 11px 14px;
+      font-size: 13.2px;
+      color: var(--ink-sub);
+      margin-top: 10px;
+      text-align: justify;
+    }
+
+    .callout-thesis {
+      border-left-color: var(--terracotta);
+      background: #F9F3EC;
+      color: var(--ink);
+    }
+
+    /* Timeline */
+    .timeline-item {
+      border-left: 2.5px solid var(--gold);
+      padding: 2px 0 14px 18px;
+      margin-bottom: 12px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    /* Chapters */
+    .chapter-block {
+      margin-bottom: 36px;
+      padding-bottom: 26px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .chapter-figure {
+      margin: 14px 0 16px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      padding: 6px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .chapter-figure img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+    }
+
+    .chapter-figure figcaption {
+      font-size: 12px;
+      color: var(--ink-muted);
+      padding: 6px 4px 2px;
+    }
+
+    .stamp {
+      font-size: 11.5px;
+      padding: 2px 9px;
+      border-radius: 3px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .stamp-auth { color: #2B524A; background: rgba(43, 82, 74, 0.10); border: 1px solid rgba(43, 82, 74, 0.30); }
+    .stamp-rel  { color: #8E3F26; background: rgba(142, 63, 38, 0.10); border: 1px solid rgba(142, 63, 38, 0.30); }
+    .stamp-mod  { color: #7E5D20; background: rgba(182, 139, 68, 0.15); border: 1px solid rgba(182, 139, 68, 0.36); }
+
+    .book-footer {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1.5px solid var(--border);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 780px) {
+      .book-sheet { padding: 28px 20px 44px; margin: 0; border: none; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .cover-title { font-size: 32px; }
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 15mm 16mm 17mm;
+      }
+      body {
+        background: #FFFFFF !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .toolbar { display: none !important; }
+      .book-sheet {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        border: none;
+        box-shadow: none;
+        background: #FFFFFF;
+      }
+      .cover {
+        page-break-after: always;
+        break-after: page;
+        border-bottom: none;
+        margin-bottom: 0;
+      }
+      .cover-hero { max-height: 88mm; }
+      .chapter-figure img { max-height: 76mm; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div class="toolbar-info">
+      <strong>《广富林的前世今生》学术考证修订版图文读本</strong> · 面向纸质印刷与 PDF 导出（20 项史实勘误已同步，全展开无折叠）
+    </div>
+    <div class="toolbar-actions">
+      <a class="btn btn-ghost" href="04-交互式数字展厅/广富林的前世今生_数字展厅.html">打开交互数字展厅（含 18 图版）</a>
+      <button class="btn" type="button" onclick="window.print()">打印 / 另存为 PDF</button>
+    </div>
+  </div>
+
+  <main class="book-sheet">
+
+    <!-- ================================================================
+         封面与总述
+         ================================================================ -->
+    <header class="cover">
+      <div class="kicker">松江人文历史系列 · 学术考证修订版图文读本</div>
+      <h1 class="cover-title">广富林的前世今生</h1>
+      <p class="cover-sub">先有松江府，后有上海滩；先有广富林，后有松江史</p>
+      <img class="cover-hero" src="assets/images/08_modern_underwater_museum.png" alt="广富林富林湖畔文化展示馆建筑意象" />
+      <p class="cover-lead">
+        上海西部的人类定居史，与松江九峰的地质构造和太湖东缘的水文演变直接相关。晚侏罗世至早白垩世（距今约 1.5 亿—1.3 亿年）火山活动形成的九峰残丘，与距今 6500—4000 年间海浪推积的古海岸沙堤“冈身”，在东海西侧围出一片淡水沼泽平原。自距今五千余年前崧泽晚期与良渚阶段先民营建高台聚落，经钱山漾过渡期与距今约 4100—3900 年黄淮王油坊先民南迁形成“广富林文化”，再到东周吴越、两汉官署建筑、两宋市井与明清“广富林市”，地下文化层上下叠压，构成了上海地区年代跨度最完整的田野考古实证。
+      </p>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-num">5000 年+</div>
+          <div class="stat-label">跨时期文化堆积</div>
+          <div class="stat-note">涵盖崧泽晚期/良渚、钱山漾/广富林、马桥、东周、两汉至明清</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">4100—3900 年</div>
+          <div class="stat-label">广富林文化测年</div>
+          <div class="stat-note">AMS 碳十四定年，黄淮王油坊类型先民南迁与世俗聚落转型</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">7 万 / 10 万㎡</div>
+          <div class="stat-label">累计发掘与留白</div>
+          <div class="stat-note">探明总面积约 20 万㎡，1961—2015 年累计发掘约 7 万㎡，核心区近 10 万㎡回填种稻</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">600+ 口</div>
+          <div class="stat-label">历代古水井群</div>
+          <div class="stat-note">2009—2012 年仅三个年度即清理逾 600 口，贯穿周汉唐宋</div>
+        </div>
+      </div>
+
+      <div class="badge-row">
+        <span class="badge badge-arch">考古实证</span>
+        <span class="badge badge-geo">地质实证</span>
+        <span class="badge badge-doc">文献记载</span>
+        <span class="badge badge-hypo">学界假说</span>
+        <span class="badge badge-legend">民间传说</span>
+        <span class="badge badge-modern">当代营造</span>
+      </div>
+    </header>
+
+    <!-- ================================================================
+         第一部分：七层文化地层剖面
+         ================================================================ -->
+    <section>
+      <div class="part-head">
+        <div class="part-kicker">PART 01 · ARCHAEOLOGICAL STRATIGRAPHY</div>
+        <h2 class="part-title">一、地下史书：七层文化堆积实证</h2>
+        <p class="part-lead">田野考古依据地层上下叠压关系确立相对年代。本节自晚近表层逐级下探至五千余年前最深底层，逐一核校各层真实出土物、发掘简报口径与展陈方案。</p>
+      </div>
+
+      <article class="card">
+        <div class="card-top">
+          <h3 class="card-title">LAYER 07 · 表层晚期：唐宋元明清层</h3>
+          <span class="card-meta">公元 618—1912 年</span>
+        </div>
+        <div class="meta-line">土质：暖灰褐砖瓦建筑堆积土 ｜ 年代坐标：唐天宝十载（751 年）华亭建县 → 两宋水运聚落 → 明正德《松江府志》“广富林市”</div>
+        <p class="prose">唐天宝十载（751 年），吴郡太守赵居贞奏请析昆山、嘉兴、海盐三县交界设华亭县，上海地区由此建立首个独立县治。北宋政和三年（1113 年）华亭县城初设市舶务，南宋建炎四年（1130 年）因海船转驳不便移治青龙镇。南宋绍熙四年（1193 年）杨潜编修《绍熙云间志》，卷上仅录“青龙镇”一镇，未及富林；但广富林上层发掘出的密集宋代砖井、铜钱及越窑、龙泉窑、景德镇青白瓷，说明两宋时期当地已是人口稠密、商品流通活跃的水运聚落。明代中叶，此地依托松江棉布流通网络成为基层花布集市，因无巡检司等专署驻官，按明清江南市镇等级称“广富林市”而非“富林镇”。</p>
+        <ul class="bullet-list">
+          <li>汉晋延续至唐宋的八边形青砖水井、石砌排水暗沟与建筑柱础石</li>
+          <li>越窑青瓷执壶与碗盏、龙泉窑梅子青瓷、景德镇湖田窑青白瓷（影青瓷）器物</li>
+          <li>北宋熙宁、元丰等纪年铜钱、铁质农具与宋代龙首陶塑建筑构件</li>
+          <li>1363 年杨维桢《干山志》首载“皇甫林”，1512 年正德《松江府志》卷九首载“广富林市，在三十八保”</li>
+        </ul>
+        <div class="callout"><strong>展陈执行方案：</strong>展厅地面设下沉式宋代八边形青砖古井剖面复原，玻璃盖板上方标示井壁砖块错缝砌法与历代水位沉积线；侧壁陈列《绍熙云间志》与《正德松江府志》卷九书影，对照越窑、龙泉窑及景德镇瓷片标本。</div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <h3 class="card-title">LAYER 06 · 上层中期：两汉时期文化层</h3>
+          <span class="card-meta">前 202—公元 220 年</span>
+        </div>
+        <div class="meta-line">土质：灰褐细腻粉砂质文化土 ｜ 年代坐标：西汉至东汉，秦汉会稽郡 / 东汉永建四年（129 年）析置吴郡由拳、娄县境</div>
+        <p class="prose">秦置会稽郡、东汉永建四年（129 年）析浙江以北设吴郡，广富林地处由拳、娄县交界的水网平原。遗址累计清理出逾 600 口周汉至宋元古井，其中两汉陶圈井数量极多。太湖东缘地表河道易受东海咸潮倒灌及生活排污影响，居民必须向下凿穿淤泥层，以陶圈护壁防止井壁坍塌，才能稳定汲取深层淡水。更值得关注的是，两汉文化层出土了与西汉长安城未央宫官署同制的“子母企口地砖”以及大量板瓦、筒瓦——这说明两汉时期的广富林并非单纯的普通村落，而很可能建有高规格官方建筑或基层官署设施。（注：正式田野简报中并无广富林“汉代陶窑群”实证，展陈应以官署级建筑构件与水井群为核心。）</p>
+        <ul class="bullet-list">
+          <li>高密度汉代水井群：含节节套接的泥质灰陶井圈，部分井口可见“三层井沿”加高防涝结构</li>
+          <li>汉代“子母企口地砖”：形制与西汉长安城未央宫高等级官署地砖一致，伴出绳纹板瓦、筒瓦</li>
+          <li>汉代灰陶釜、绳纹大口罐、储粮大瓮、陶盆与早期青黄釉硬陶壶</li>
+        </ul>
+        <div class="callout"><strong>展陈执行方案：</strong>以 1:1 剖面复原汉代陶圈水井，重点展示陶圈企口套接结构与“三层井沿”防洪设计；独立展柜展出汉代子母企口地砖与绳纹板瓦、筒瓦，并附西汉未央宫同类地砖线图对照。</div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <h3 class="card-title">LAYER 05 · 上层早期：东周（吴越）文化层</h3>
+          <span class="card-meta">前 770—前 221 年</span>
+        </div>
+        <div class="meta-line">土质：灰黑色硬陶与炭屑堆积层 ｜ 年代坐标：春秋战国时期，吴越交锋与楚国春申君封邑江南前沿</div>
+        <p class="prose">春秋战国之际，广富林成为吴、越、楚势力交替影响下的太湖东缘大聚落。2011—2012 年发掘出土的春秋晚期青铜棘刺纹尊（高约 24–24.4 厘米，现藏上海博物馆，器表饰细密棘刺状纹饰，具鲜明楚文化风格）与同层出土的铸铜石范、陶范，直接证明广富林自身即存在较高等级青铜礼器使用与本地铸铜手工业。日用器物以高温烧成的几何印纹硬陶与原始青瓷为主，胎骨致密防潮。植物考古浮选还显示，广富林遗址中偶见的炭化粟（小米）与黍（黄米）实际出土于极少数东周遗迹，而非四千年前的广富林文化层，反映出春秋战国时期江淮与中原农作物交流的物证。</p>
+        <ul class="bullet-list">
+          <li>2011—2012 年出土春秋晚期青铜棘刺纹尊（现藏上海博物馆），具鲜明楚文化特征</li>
+          <li>青铜戈、镞及铸铜石范、陶范，证实东周聚落内部具备本地青铜铸造能力</li>
+          <li>大量拍印米字纹、回纹、方格纹的几何印纹硬陶，以及施青黄薄釉的早期原始青瓷豆、碗、罐</li>
+          <li>“内木外石”木构护壁古井、宽大聚落排水壕沟，以及极少数东周遗迹中偶见的炭化粟、黍粒</li>
+        </ul>
+        <div class="callout"><strong>展陈执行方案：</strong>将春秋晚期青铜棘刺纹尊高精复制件（或借展原件）与铸铜陶范并置陈列；旁设印纹硬陶拍印纹饰触觉样本台（米字纹、回纹、麻布纹）及烧成温度标尺。</div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <h3 class="card-title">LAYER 04 · 中上层：马桥文化层</h3>
+          <span class="card-meta">距今 3900—3200 年</span>
+        </div>
+        <div class="meta-line">土质：黄褐色夹砂印纹陶层 ｜ 年代坐标：约当中原夏代晚期至商代中期（广富林本址该层较薄）</div>
+        <p class="prose">覆盖在广富林文化层之上的马桥文化，年代大致对应中原夏末商初。需要严格区分遗址边界的是：在广富林本址，马桥文化堆积较薄、保存零星；而人们熟知的鸭形壶、早期青铜小刀及成批云雷纹原始瓷，实为距此以东二十余公里的闵行马桥遗址第四层典型出土物，不可张冠李戴。造成这种聚落重心东移的关键背景在于海岸线变迁——约 4000 年前吴淞江以南的“竹冈”贝壳沙堤成陆，马桥遗址便直接叠压在竹冈沙堤之上。广富林、马桥两处遗址的消长，实证了上海史前人类从冈身以西逐步向东跃上古海岸沙堤的空间接力。</p>
+        <ul class="bullet-list">
+          <li>广富林遗址马桥文化堆积相对薄弱、呈零星分布，出土泥质灰陶、夹砂红褐陶与少量几何印纹硬陶残片</li>
+          <li>饰篮纹、叶脉纹、云雷纹的日用陶器及磨制石刀、有段石锛</li>
+          <li>对照参考：马桥文化代表器物鸭形壶、早期青铜小刀与成批原始瓷，主要出土于东侧竹冈沙堤上的闵行马桥遗址第四层</li>
+        </ul>
+        <div class="callout"><strong>展陈执行方案：</strong>设立“上海西部史前聚落东移图谱”专墙，把青浦崧泽、青浦福泉山、松江广富林与闵行马桥四处遗址标注在冈身（沙冈→紫冈→竹冈）古地理底图上；严守考古产地归属。</div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <h3 class="card-title">LAYER 03 · 核心命名层：广富林文化层</h3>
+          <span class="card-meta">距今 4100—3900 年</span>
+        </div>
+        <div class="meta-line">土质：赭褐色南北融合文化堆积 ｜ 年代坐标：AMS 碳十四测年距今约 4100—3900 年（下接约 4400—4200 年钱山漾过渡遗存）</div>
+        <p class="prose">2006 年 6 月 15—16 日，“环太湖地区新石器时代末期文化暨广富林遗存学术研讨会”在松江召开，严文明、张忠培、王巍等学者论证通过，正式命名“广富林文化”——这是继崧泽文化（1982 年命名）、马桥文化（1982 年命名）之后，第三个以上海地名（亦为首个以松江地名）命名的独立史前考古学文化。此后随着 2014 年钱山漾文化（距今约 4400—4200 年）独立命名，环太湖谱系精确衔接为“良渚→钱山漾→广富林→马桥”，广富林本址亦出土了钱山漾过渡遗存。距今 4100—3900 年间，黄淮王油坊类型人群南迁松江，带来北方炊具与地面筑屋法；但 1,887 份浮选土样（含约 72,308 个炭化稻基盘）证实，广富林文化层仍以水稻为绝对主食、未见北方旱作粟黍，表明外来移民在生业上迅速完成了江南本土化。同期墓葬极度简化、不见大型神权礼器，则标志着环太湖社会在后良渚时代转向务实和平的移民聚落形态。</p>
+        <ul class="bullet-list">
+          <li>定名标准器：侧装三角足夹砂灰陶鼎，三足外撇贴附腹侧，足背捏塑竖向棱脊，器底多存炊煮烟炱</li>
+          <li>源自豫东、鲁西南、皖北龙山文化“王油坊类型”的袋足陶鬶、陶甗、折腹盆、刻槽盆与环钮器盖</li>
+          <li>2011—2012 年山东大学揭露的 F12 地面木骨泥墙红烧土排房（长约 13 米、宽约 4 米、主体约 52 ㎡，西间见 95cm 椭圆形灶址），与水滨干栏式木构同层并存</li>
+          <li>浅小单人土坑墓（深仅 15—32 厘米），多数无随葬品，最多仅随葬 8 件日用陶器，与良渚大墓形成鲜明反差</li>
+        </ul>
+        <div class="callout"><strong>展陈执行方案：</strong>独立双面展柜对比陈列广富林侧装三角足陶鼎与良渚宽扁鱼鳍足陶鼎，附断面线图说明贴足与捏脊工艺；旁侧展示 F12 房址 13m×4m 平面测绘图与极简平民墓葬线描。</div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <h3 class="card-title">LAYER 02 · 环境剧变期：4.2 ka 气候波动与水文淤积层</h3>
+          <span class="card-meta">距今 4300—4000 年</span>
+        </div>
+        <div class="meta-line">土质：低洼沟槽及周边钻孔见青灰色淤泥，台地探方多为文化层直接叠压 ｜ 年代坐标：4.3 ka 极端强降水 → 4.0 ka 长期干冷波动</div>
+        <p class="prose">距今 4300 至 4000 年前后，环太湖地区经历了显著的气候与水文动荡。据张海伟等（《Science Advances》，2021）的高分辨率石笋记录，距今约 4345—4324 年长江下游先遭遇持续约 20 年的极端强降水洪涝，随后在约 4200—4000 年间转入显著干冷期；华东师范大学王张华团队（2018，《QSR》）亦在浙东宁波鱼山遗址检出距今 4500 年前后的超强台风风暴潮海侵沉积。需要严谨区分的是，广富林遗址本身台地探方中，广富林层多直接压在良渚层之上，纯净青灰淤泥主要见于低洼沟槽与周边钻孔，不宜夸大为全遗址被海相淤泥彻底掩埋。目前学界普遍认为，良渚文明的瓦解是极端洪涝降温、单一稻作经济脆弱性以及大型工程消耗体制共同作用的复合结果。</p>
+        <ul class="bullet-list">
+          <li>广富林遗址低洼沟槽及环太湖钻孔中的青灰色自然淤积层（台地主探方中广富林层多直接叠压良渚层）</li>
+          <li>广富林成陆前 7—6 ka 基底（王张华、陈杰，2004）及 T0639 探方 5 ka 崧泽—良渚过渡层的海绵骨针与半咸水硅藻记录</li>
+          <li>区域对照证据：宁波鱼山遗址 4.5 ka 风暴潮海侵有孔虫记录（王张华等，2018），及石笋揭示的 4.3 ka 极端强降水事件（张海伟等，2021）</li>
+        </ul>
+        <div class="callout"><strong>展陈执行方案：</strong>采用“区域气候曲线 + 遗址地层实录”双栏展板，客观标注广富林台地直接叠压与低洼沟槽淤积的探方差异，并配双目显微镜展示有孔虫与半咸水硅藻标本。</div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <h3 class="card-title">LAYER 01 · 最深底层：良渚文化层（含崧泽晚期过渡）</h3>
+          <span class="card-meta">距今 5300—4300 年</span>
+        </div>
+        <div class="meta-line">土质：深黄褐色人工“草裹泥”堆筑硬土台 ｜ 年代坐标：底部局部见距今约 5500 年崧泽晚期遗存，T0639 含距今约 5000 年水稻植硅体</div>
+        <p class="prose">探方最底层为深黄褐色良渚文化堆积，局部触及崧泽晚期遗存。早在五千年前，松江九峰南麓已出现成熟的良渚聚落，南区更发现采用“草裹泥”工艺分层堆筑的五色土高台祭坛。但从墓葬等级看，广富林良渚墓葬以基层聚落成员为主，并未出土青浦福泉山或浙江反山、瑶山那种成组神徽大玉琮与玉璧；遗址出土的约 5 件素面或简化的玉/石琮形器（如 H1569:1）多见于后良渚及广富林期灰坑，记录了良渚核心玉礼规范在晚期逐步衰变的真实过程。而在同济大学张玉兰（2003，《科学通报》）对 T0639 探方西壁的检测中，距今约 5000 年的水稻植硅体与石犁、破土器互证，确证当时松江已进入精耕稻作阶段。</p>
+        <ul class="bullet-list">
+          <li>南区以“草裹泥”工艺堆筑的五色土高台祭坛遗迹，及 2001—2005 年清理的 32 座良渚中小型墓葬</li>
+          <li>2001 年 M24 出土刻划鹿钺纹黑陶尊（现藏上海博物馆），器腹阴刻雄鹿与装柄石钺复合图案</li>
+          <li>石钺、小件玉饰及约 5 件素面或纹饰退化的玉/石琮形器，未见福泉山式神徽大玉琮</li>
+          <li>同济大学张玉兰团队在 T0639 探方西壁距今约 5000 年地层提取的水稻扇形、壳形植硅体，及石犁、破土器、耘田器</li>
+        </ul>
+        <div class="callout"><strong>展陈执行方案：</strong>以南区“草裹泥”五色土高台剖面照片为背景，重点陈列 M24 鹿钺纹黑陶尊、石犁、耘田器及 H1569:1 素面琮形器；专设“广富林 vs 青浦福泉山”墓葬随葬品对比表。</div>
+      </article>
+    </section>
+
+    <!-- ================================================================
+         第二部分：万年时空十八节点
+         ================================================================ -->
+    <section>
+      <div class="part-head">
+        <div class="part-kicker">PART 02 · CHRONOLOGICAL ATLAS</div>
+        <h2 class="part-title">二、万年时空：十八处关键历史节点</h2>
+        <p class="part-lead">按地质构造、史前考古、水系工程、政区沿革与当代发掘五条线索，依时间顺序梳理十八处经文献或考古实证确认的关键节点。</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="card-top"><h3 class="card-title">1. 晚侏罗世至早白垩世火山喷发，形成松江九峰基岩</h3><span class="card-meta">距今约 1.5 亿—1.3 亿年 · 地质成陆</span></div>
+        <p class="prose">中生代燕山期陆相火山活动形成浙沪沿海磨石山群中酸性火山岩带（流纹岩、流纹英安岩、正长斑岩、安山岩与凝灰岩），残丘绵延 13.2 公里。按 1985 国家高程基准（吴淞高程须加 1.6007 米），全市最高点为大金山岛（103.70 米）；陆域旧志按自然地面以天马山 98.2 米居首（西佘山自然地面 97.2 米），2017 年地理国情普查将含山顶基座的西佘山复测为 100.8 米（吴淞高程，约合 99.2 米国家高程），列全市陆域第一。</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="card-top"><h3 class="card-title">2. 古海岸线“冈身”分期堆积，广富林脱海成陆</h3><span class="card-meta">距今 6500—4000 年 · 地质成陆</span></div>
+        <p class="prose">长江泥沙与东海贝壳碎屑堆筑出全长约 130 公里、海拔 4—5 米的贝壳沙堤群“冈身”。吴淞江以南自西向东（由早及晚）准确排列为沙冈（6800—6000 年）→ 紫冈（5800—5500 年）→ 竹冈（4200—4000 年）→ 横泾冈（约 3240 年）。广富林地处沙冈以西，约距今 6000—5500 年前脱海成陆。</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="card-top"><h3 class="card-title">3. 崧泽晚期至良渚聚落：草裹泥祭坛、鹿钺纹陶尊与五千年稻作</h3><span class="card-meta">距今约 5500—4300 年 · 史前文明</span></div>
+        <p class="prose">广富林最早人类活动可溯至距今约 5500 年前的崧泽文化晚期；良渚时期南区采用“草裹泥”工艺堆筑含五色土高台祭坛，M24 出土刻划鹿钺纹黑陶尊（上海博物馆藏）。墓葬多属基层聚落成员，未见神徽大玉琮。T0639 探方距今约 5000 年地层提取出水稻植硅体，确证成熟稻作。</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="card-top"><h3 class="card-title">4. 环太湖极值降雨、风暴潮与干冷交替下的良渚解体</h3><span class="card-meta">距今约 4500—4000 年 · 地质成陆</span></div>
+        <p class="prose">王张华团队（2018）在宁波鱼山证实距今约 4500 年超强台风风暴潮；张海伟等（2021）借石笋锁定距今 4345—4324 年持续约 20 年极端强降雨，随后转入 4200—4000 年干冷期。广富林台地探方多见直接叠压，自然淤泥层主要发育在低洼沟槽与边缘钻孔中。多重环境胁迫叠加单一稻作与神权体制脆弱性，促成良渚解体。</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="card-top"><h3 class="card-title">5. 钱山漾文化过渡遗存：补齐良渚与广富林之间的关键缺环</h3><span class="card-meta">距今约 4400—4200 年 · 史前文明</span></div>
+        <p class="prose">2014 年 11 月，学界正式将浙江湖州钱山漾遗址第四层（出土世界已知最早家蚕丝织品）独立命名为“钱山漾文化”，确立“良渚→钱山漾→广富林→马桥”序列。广富林底层在良渚层之上、侧装三角足陶鼎层之下，同样揭露出钱山漾阶段过渡陶器及竹编护壁早期水井。</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="card-top"><h3 class="card-title">6. 黄淮王油坊先民南下，广富林文化定型与极简墓葬转型</h3><span class="card-meta">距今约 4100—3900 年 · 史前文明</span></div>
+        <p class="prose">AMS 碳十四测年距今约 4100—3900 年，主体源自豫东、鲁西南、皖北龙山文化王油坊类型南迁人群。遗址出土侧装三角足陶鼎、袋足鬶、陶甗与两开间地面木骨泥墙房址（F12）；同期墓葬深仅 15—32 厘米、大多无随葬品（最多仅 8 件日用陶），玉礼器彻底消失。1,887 份浮选土样证实广富林文化层仍以水稻绝对主导，炭化粟、黍仅偶见于周代遗迹。</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="card-top"><h3 class="card-title">7. 马桥文化残层与上海先民东迁跃上竹冈</h3><span class="card-meta">距今约 3900—3200 年 · 史前文明</span></div>
+        <p class="prose">广富林本址马桥堆积较薄且零星分布；鸭形壶、早期青铜小刀与凿、成批早期原始瓷实为闵行马桥遗址第四层出土代表物。此时上海先民首次从冈身以西大规模东进，直接定居于偏东的竹冈贝壳沙堤之上，完成上海西部五处史前遗址的地理接力。</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="card-top"><h3 class="card-title">8. 东周青铜棘刺纹尊、汉代未央宫同制企口地砖与逾 600 口古井</h3><span class="card-meta">公元前 770—公元 220 年 · 历代市镇</span></div>
+        <p class="prose">东周层出土高约 24.4 厘米、楚风浓厚的春秋晚期青铜棘刺纹尊及铸铜石范、陶范；两汉层并无考古报告证实的“陶窑群”，真正重磅发现是与西汉长安城未央宫官署同制的“子母企口地砖”及板瓦、筒瓦。全遗址累计发现历代古水井逾 600 口（仅 2009、2010、2012 三年即清理 603 口）。</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="card-top"><h3 class="card-title">9. 陆逊封华亭侯，西晋“二陆”与《平复帖》考辨</h3><span class="card-meta">公元 219 年 · 261—303 年 · 云间文脉</span></div>
+        <p class="prose">建安二十四年（219 年）陆逊封华亭侯。吴亡后，其孙陆机、陆云退居华亭旧里读书十年，289 年入洛，陆云对“云间陆士龙”令松江得名“云间”，303 年二陆在八王之乱中遇害。据启功及故宫研究，《平复帖》（通行释文 84 字，故宫计残损字位作 86 字）因言及“临西”“寇乱”，实写于入洛后约公元 300—303 年的洛阳，而非隐居九峰之时。</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="card-top"><h3 class="card-title">10. 赵居贞奏割三县置华亭县：上海地区首个独立县级建置</h3><span class="card-meta">公元 751 年（唐天宝十载） · 历代市镇</span></div>
+        <p class="prose">据唐李吉甫《元和郡县图志》卷二十五，天宝十载吴郡太守赵居贞奏请割昆山、嘉兴、海盐三县置华亭县，初置即列“上县”，治所在今松江老城。至于“晚唐大致禅师建知也寺”传说，历代正史与松江府县志《寺观》目均无记载，属当代街道志采集的口述民间故事。</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="card-top"><h3 class="card-title">11. 北宋华亭市舶务初设县治，南宋移治青龙镇</h3><span class="card-meta">公元 1113—1130 年 · 历代市镇</span></div>
+        <p class="prose">据《宋会要辑稿·职官四四》，北宋政和三年（1113 年）七月于华亭县城初设华亭市舶务，监管东北五十四里外的外港青龙镇（今青浦白鹤镇）；南宋建炎四年（1130 年）因海商转驳不便，市舶务正式移治青龙镇。</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="card-top"><h3 class="card-title">12. 《绍熙云间志》成书、松江升府与上海立县</h3><span class="card-meta">公元 1193—1292 年 · 历代市镇</span></div>
+        <p class="prose">南宋绍熙四年（1193 年）杨潜编成上海现存最早地方志《绍熙云间志》，全书《镇戍》仅录“青龙镇”，未载富林；但地下密集宋代砖井与名窑瓷器说明两宋当地已是殷实乡村聚落。元至元十四年（1277 年）华亭升府、次年改松江府，至元二十九年（1292 年）析东北五乡置上海县。</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="card-top"><h3 class="card-title">13. 杨维桢《干山志》首载“皇甫林”与明永乐“黄浦夺淞”</h3><span class="card-meta">公元 1363—1404 年 · 地质成陆</span></div>
+        <p class="prose">元至正二十三年（1363 年）杨维桢单篇游记《干山志》写下“过沈泾，至皇甫林西小溪，蛇行六七里”，为广富林古名最早确凿文献出处（区别于 1786 年周厚地十六卷《干山志》）。明永乐元年（1403 年），夏原吉采纳松江华亭人叶宗行（今闵行浦江镇叶家行）策，拓浚范家浜约四万米“掣淞入浦”，借落潮自冲刷逆转吴淞江“涨淤落不刷”困局，黄浦江自此跃为主干水道。</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="card-top"><h3 class="card-title">14. 《正德松江府志》首载“广富林市”与“富林二曹”</h3><span class="card-meta">公元 1512 年（明正德七年） · 历代市镇</span></div>
+        <p class="prose">因松江吴语“皇甫”与“广富”音近，明正德七年（1512 年）顾清《松江府志》卷九首载：“广富林市，在三十八保，后带九峰，前迤平畴，仕族曹氏家焉。乡先辈陆润玉厘为十景，各系以诗。”按明清制度，称“市”不称“镇”指未驻巡检司或税课局的基层水运集市。望族曹泰（1454 进士）与从弟曹时中（1469 进士）合称“富林二曹”；据《云间志略》，曹时中与沈周“终身不识面，而诗筒往来不绝”，辑成《神交集》。</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="card-top"><h3 class="card-title">15. 陈子龙创几社、编刻《农政全书》及殉国归葬广富林</h3><span class="card-meta">公元 1629—1647 年 · 云间文脉</span></div>
+        <p class="prose">1629 年陈子龙创几社。据《农政全书·凡例》，1635 年陈子龙主动向徐光启次孙徐尔爵借抄遗稿，呈张国维、方岳贡出资，偕谢廷祯、张密删十之三、增十之二，1639 年刊成六十卷平露堂本。1647 年五月十三日陈子龙于跨塘桥投水殉国，门人王沄与轿夫吴酉秘葬广富林陈氏祖茔；同年九月弟子夏完淳（十七虚岁/十六周岁）就义南京。清廷于 1776 年追谥“忠裕”，1789 年建沅江亭，约 1801 年建陈夏二公祠。</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="card-top"><h3 class="card-title">16. 施家浜开河发现遗址，黄宣佩主持首次 73㎡ 试掘</h3><span class="card-meta">1958 年秋—1961 年 9 月 · 考古新生</span></div>
+        <p class="prose">1958 年秋村民开挖沟通施家浜与辰山塘的新河道时翻出陶片石器；1961 年 9 月上海市文管会黄宣佩、孙维昌等联合松江县博物馆开展首次科学试掘，实掘面积准确为 73 平方米（《考古》1962 年第 9 期），确认良渚与东周文化层叠压。</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="card-top"><h3 class="card-title">17. 上海博物馆重启发掘，“广富林文化”正式定名</h3><span class="card-meta">1999 年—2006 年 6 月 · 考古新生</span></div>
+        <p class="prose">1999—2005 年，上海博物馆宋建、周丽娟、陈杰、翟杨团队系统重探并辨识出以侧装三角足陶鼎为标准器的独立遗存（《考古》2002 年第 10 期、2008 年第 8 期）。2006 年 6 月 15—16 日，全国学术研讨会在松江正式将其命名为“广富林文化”。</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="card-top"><h3 class="card-title">18. 累计 7 万㎡联合发掘、国保定级与当代双馆运营演变</h3><span class="card-meta">2008 年—2026 年 · 考古新生</span></div>
+        <p class="prose">2008 年起原属方松街道的广富林村启动分批征地动迁（2015 年 7 月 15 日析设广富林街道）；1961—2015 年全周期累计发掘约 7 万㎡（探明约 20 万㎡，核心保护区近 10 万㎡回填种稻）。2013 年 3 月核定、5 月公布为第七批国保单位；2018 年 6 月 26 日水下文化展示馆与朵云书院试运行；2020 年 9 月 26 日考古遗址展示馆开馆，同年 11 月获评国家 4A 级景区（尚未列入“国家考古遗址公园”名录）；2021 年 6 月 1 日户外免费开放；2026 年 11 月 1 日起古陶艺术馆与木艺展示馆因内部调整全面闭馆。</p>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         第三部分：八大专题深度考证
+         ================================================================ -->
+    <section>
+      <div class="part-head">
+        <div class="part-kicker">PART 03 · 8-CHAPTER MONOGRAPH</div>
+        <h2 class="part-title">三、八大专题深度考证</h2>
+        <p class="part-lead">汇集地质水文、古生物农业、考古地层、史前移民、市镇沿革、云间人物、民俗考辨与大遗址保护八大专题，全部展陈执行方案与核心考证提要完整展开。</p>
+      </div>
+
+      <!-- Chapter 01 -->
+      <article class="chapter-block">
+        <div class="card-top">
+          <h3 class="card-title">专题 01 · 九峰基岩、古冈身成陆与水系重构</h3>
+          <span class="card-meta">地质实证 / 考古实证 / 文献记载</span>
+        </div>
+        <div class="meta-line">广富林的地质地貌、古海岸线与泥沙动力学</div>
+        <figure class="chapter-figure">
+          <img src="assets/images/01_geology_gangshen.png" alt="冈身成陆与松江九峰古地理复原意象" />
+          <figcaption>图 01 · 冈身成陆与松江九峰古地理复原意象</figcaption>
+        </figure>
+        <p class="prose">上海平均海拔仅 2.19 米，地表普遍覆盖 160 至 320 米厚的第四纪冲积层。广富林之所以在距今五千余年前率先具备规模定居条件，取决于两重自然地理边界：北侧绵延 13.2 公里的中生代火山岩残丘“松江九峰”提供高地基岩与石料来源，东侧分期堆筑的贝壳沙堤“冈身”拦阻海浪咸潮，使西侧碟形洼地由浅海转为淡水湿地。</p>
+        <ul class="bullet-list">
+          <li><strong>松江九峰的年代与高程基准</strong>：锆石 U-Pb 定年表明，九峰十二山属浙沪沿海中生代磨石山群火山岩带北延，主体形成于晚侏罗世至早白垩世（距今约 1.5 亿—1.3 亿年），由流纹岩、流纹英安岩、正长斑岩与凝灰岩构成（并非 7000 万年前）。按 1985 国家高程基准（吴淞高程须加 1.6007 米），全市最高点为金山大金山岛（103.70 米）；陆域旧志自然地面以天马山 98.2 米居首、西佘山 97.2 米，2017 年地理国情普查复测含山顶基座的西佘山为 100.8 米（吴淞高程，约合 99.2 米国家高程），列全市陆域第一。</li>
+          <li><strong>古海岸线“冈身”顺序纠偏</strong>：距今 6500—4000 年间，长江泥沙与海生贝壳碎屑在东海潮流顶托下形成全长约 130 公里、带宽 2—10 公里、顶部海拔 4—5 米的砂堤群。据谭其骧、张修桂及第四纪钻探考证，吴淞江以南自西向东（由早及晚）严格排序为<strong>沙冈（6800—6000 年）→ 紫冈（5800—5500 年）→ 竹冈（4200—4000 年）→ 横泾冈（约 3240 年）</strong>，切勿沿袭民间顺口溜将竹冈与紫冈倒置。广富林位于沙冈以西，约距今 6000—5500 年脱海成陆。</li>
+          <li><strong>4.5—4.0 ka 环境胁迫的科学边界</strong>：王张华团队（2018，《QSR》）在宁波鱼山遗址检出距今约 4500 年的超强台风风暴潮海相信号；张海伟等（2021，《Science Advances》）借石笋记录锁定 4345—4324 年前持续约 20 年的极端强降雨，随后转入 4200—4000 年前的干冷期。需区分单点与区域：广富林高台探方常见广富林层直接叠压良渚层，自然淤泥层主要发育在低洼沟槽与边缘钻孔中，本地海相微体化石主要见于 7000—6000 年基底与 5000 年前 T0639 过渡层。</li>
+          <li><strong>“黄浦夺淞”的水力学机制（1403—1404 年）</strong>：吴淞江由唐代宽二十里萎缩至明初淤平，根源在于低比降、弱径流叠加强潮流高含沙倒灌，形成“涨淤落不刷”的泥沙困局。明永乐元年（1403 年），户部尚书夏原吉采纳松江华亭人叶宗行（叶家行，今闵行浦江镇）之策，拓浚范家浜约四万米“掣淞入浦”。多股来水汇入顺直深槽后落潮冲沙动力倍增，黄浦江“不浚自深”，取代吴淞江成为太湖主干水道，并推动上海航运中心东移。</li>
+        </ul>
+        <div class="callout"><strong>【展陈执行方案】</strong>序厅配置长三角地形水文模型，分三阶段演示 6500 年前冈身东移、4500—4000 年前水文极值波动及 1403 年范家浜贯通机制；侧壁陈列九峰火山岩标本、沙冈贝壳砂剖面及“1985 国家高程 vs 吴淞高程”标尺对比图。</div>
+        <div class="callout callout-thesis"><strong>【核心考证提要】</strong>地理条件限定了人类落脚的先后：1.5 亿年前的九峰基岩与 6000 年前的古冈身沙堤，使松江西部成为上海最早脱离浅海并具备稻作条件的陆地区域；而 1403 年“黄浦夺淞”则从水力学层面改写了太湖泄洪主轴，开启了城市重心由松江东移黄浦江口的历史进程。</div>
+      </article>
+
+      <!-- Chapter 02 -->
+      <article class="chapter-block">
+        <div class="card-top">
+          <h3 class="card-title">专题 02 · 水稻植硅体、野生鹿科优势与粟黍时代辨正</h3>
+          <span class="card-meta">考古实证 / 地质实证 / 学界假说</span>
+        </div>
+        <div class="meta-line">广富林的植物考古、动物考古与生业适应</div>
+        <figure class="chapter-figure">
+          <img src="assets/images/02_ecology_wetland_rice.png" alt="史前广富林湿地麋鹿与稻作生态复原" />
+          <figcaption>图 02 · 史前广富林湿地麋鹿与稻作生态复原</figcaption>
+        </figure>
+        <p class="prose">国家社科基金重大项目《上海广富林遗址考古发掘及多学科合作研究报告》对 1,887 份浮选土样与大批动物骨骼的鉴定，大幅修正了此前关于广富林生业经济的诸多惯性想象。数据显示，广富林先民并非延续良渚古城式的集约化养猪模式，南迁的北方移民也并未在广富林文化层中维持旱作小米农业。</p>
+        <ul class="bullet-list">
+          <li><strong>距今 5000 年水稻植硅体与 7.2 万个稻基盘</strong>：同济大学张玉兰与上海博物馆宋建（2003，《科学通报》）在 T0639 探方西壁距今约 5000 年的崧泽向良渚过渡层中提取出水稻扇形与壳形植硅体；全遗址 1,887 份浮选土样共获约 72,308 个炭化稻基盘及 53,800 余粒植物遗存，连同石犁、破土器与耘田器，证实水稻自始至终是绝对主粮。</li>
+          <li><strong>重大勘误：炭化粟、黍仅见于周代，不出于广富林文化层</strong>：国家社科重大项目中期报告明确指出，广富林遗址的炭化粟（小米）、黍（黄米）仅偶见于<strong>极少数周代（东周）遗迹</strong>。黄淮王油坊移民进入江南水网后，虽在陶器上坚守北方器型，但在粮食生产上迅速完成了彻底的生态本土化，全面转向稻作。</li>
+          <li><strong>动物考古反差：野生鹿科压倒家猪，兼出象骨与虎骨</strong>：良渚古城核心区肉食高度依赖圈养家猪（猪骨占 70%—90%，鹿科仅 5%—6%）；而广富林动物骨骼以<strong>野生鹿科（麋鹿、水鹿、梅花鹿、獐）占据优势</strong>，家猪次之，显示“稻作 + 湿地广谱渔猎”的弹性生业策略。遗址亦确切出土多个体的<strong>亚洲象头骨与胫骨、虎肱骨</strong>及扬子鳄、龟鳖骨骼，印证当时气候较今暖湿。</li>
+          <li><strong>圣水牛种属与茅山脚印辨析</strong>：广富林出土的水牛骨骼属已绝灭的中国本土野生种<strong>圣水牛（Bubalus mephistopheles）</strong>，目前多认为以猎捕利用为主，尚无铁证断言已普及家水牛犁耕；常被混引的“广富林文化水田 30 个水牛脚印”实出自<strong>浙江杭州临平茅山遗址</strong>，并非上海松江广富林。浮选另确认先民食用桃、梅、甜瓜、葫芦、猕猴桃、菱角、芡实与橡子。</li>
+        </ul>
+        <div class="callout"><strong>【展陈执行方案】</strong>中段采用“动植物标本柜 + 统计柱状对比图”并置展示，配“良渚古城核心区 vs 广富林遗址猪鹿占比对比图”及“粟黍年代勘误专题板”，用 1,887 份浮选数据直接回应常见科普误读。</div>
+        <div class="callout callout-thesis"><strong>【核心考证提要】</strong>1,887 份浮选土样与动物骨骼鉴定呈现了两个关键事实：其一，广富林文化层仍以水稻绝对主导，炭化粟、黍迟至东周遗迹方偶有出现，说明南迁的北方人群在食粮上迅速本土化；其二，不同于良渚古城 70%—90% 的养猪集约模式，广富林长期以野生鹿科狩猎配合稻作，具备更高的生态缓冲能力。</div>
+      </article>
+
+      <!-- Chapter 03 -->
+      <article class="chapter-block">
+        <div class="card-top">
+          <h3 class="card-title">专题 03 · 半世纪田野发掘、钱山漾缺环与西部冈身接力</h3>
+          <span class="card-meta">考古实证 / 文献记载 / 学界假说</span>
+        </div>
+        <div class="meta-line">发掘面积口径核校、文化序列重构与地层学证据</div>
+        <figure class="chapter-figure">
+          <img src="assets/images/03_archaeology_strata.png" alt="广富林地下史书地层剖面与文物意象" />
+          <figcaption>图 03 · 广富林地下史书地层剖面与文物意象</figcaption>
+        </figure>
+        <p class="prose">自 1958 年秋村民开挖施家浜至辰山塘河道意外发现陶片石器，至 2015 年多校联合大规模田野发掘收官，广富林的考古史跨越了近六十年。随着 2014 年“钱山漾文化”独立命名以及各年度发掘数据的汇总核校，过去展陈中常见的“2.5 万平方米”“良渚直连广富林”等旧口径，均需按最新学术定论更新。</p>
+        <ul class="bullet-list">
+          <li><strong>发掘史与四组面积口径彻底厘清</strong>：1958 年秋发现；1961 年 9 月黄宣佩、孙维昌等首次试掘准确为 <strong>73 平方米</strong>（《考古》1962 年第 9 期）；1999—2005 年上海博物馆系统重探并清理良渚墓葬 32 座（《考古》2002 年第 10 期、2008 年第 8 期）；2008—2015 年联合复旦、南大、上大、山大、人大及宁波考古所开展大规模抢救性发掘。全遗址探明总面积<strong>约 20 万㎡</strong>，1961—2015 年全周期累计揭露面积<strong>约 7 万㎡</strong>（旧称“2.4 万/2.5 万㎡”系 2008—2010 年过时或勘探口径），未发掘核心留白保护区<strong>近 10 万㎡</strong>。</li>
+          <li><strong>2006 年广富林命名与 2014 年钱山漾补环</strong>：2006 年 6 月 15—16 日松江研讨会正式命名“广富林文化”（AMS 碳十四测年距今约 4100—3900 年）；2014 年 11 月学界正式将湖州钱山漾遗址第四层（距今 4400—4200 年）独立命名为“钱山漾文化”。广富林底层亦保存有钱山漾过渡陶器与竹编护壁早期水井，环太湖序列完整确立为<strong>马家浜→崧泽→良渚→钱山漾→广富林→马桥</strong>。</li>
+          <li><strong>各文化层真实器物严防张冠李戴</strong>：广富林最早始于距今约 5500 年的崧泽晚期（不可混入青浦崧泽“上海第一人”）；良渚层重器为南区“草裹泥”五色土高台祭坛与 2001 年 M24 鹿钺纹黑陶尊，并未出土福泉山式神徽大玉琮与玉璧，约 5 件素面退化琮形器多见于后良渚灰坑；马桥层在此仅薄层残存，鸭形壶与早期青铜小刀、凿均属闵行马桥遗址第四层出土。</li>
+          <li><strong>上海西部冈身五处史前遗址空间接力</strong>：马家浜晚期（约 6000 BP，沙冈以西）→ 青浦崧泽（6000—5300 BP，1982 年命名）→ 青浦福泉山（良渚贵族高台墓地核心）→ 松江广富林（4400—3900 BP 转型融合枢纽）→ 闵行马桥（3900—3200 BP，人类首次大规模东进并直接坐落于竹冈贝壳沙堤之上）。</li>
+        </ul>
+        <div class="callout"><strong>【展陈执行方案】</strong>以 1:1 真实土色地层柱展示自崧泽/良渚至明清的叠压关系；设“上海西部冈身五遗址空间接力图”与三地器物归属核对表，正面陈列 M24 鹿钺纹陶尊、侧装三角足陶鼎、春秋青铜棘刺纹尊及西汉子母企口地砖四组本土实证器物。</div>
+        <div class="callout callout-thesis"><strong>【核心考证提要】</strong>将 1961—2015 年累计约 7 万平方米的发掘成果置于环太湖大坐标系中，广富林的学术价值不在于重复青浦福泉山的王级玉礼，也不在于借用闵行马桥的鸭形壶，而在于完整保存了从崧泽晚期、良渚基层聚落、钱山漾过渡期、广富林南北融合到东周两汉城镇化的连续剖面。</div>
+      </article>
+
+      <!-- Chapter 04 -->
+      <article class="chapter-block">
+        <div class="card-top">
+          <h3 class="card-title">专题 04 · 黄淮王油坊南迁与史前社会结构转型</h3>
+          <span class="card-meta">考古实证 / 学界假说 / 文献记载</span>
+        </div>
+        <div class="meta-line">广富林文化移民实证、F12 房址与极简墓葬分析</div>
+        <figure class="chapter-figure">
+          <img src="assets/images/04_migration_north_south.png" alt="距今 4000 年黄河先民南迁与南北融合图景" />
+          <figcaption>图 04 · 距今 4000 年黄淮先民南迁与南北融合图景</figcaption>
+        </figure>
+        <p class="prose">距今约 4100 至 3900 年间，正值良渚核心政体解体、中原龙山时代末期至夏代早期。一支源自黄河下游与淮河之间的人群跨越江淮进入太湖东部，在松江九峰南麓与本地江南先民并居共处。考古证据显示，这场迁移不仅带来了迥异的陶器与建筑工艺，也伴随着环太湖社会组织形态从高度集权神权向世俗平民社区的剧烈转向。</p>
+        <ul class="bullet-list">
+          <li><strong>器物类型学锁定“王油坊类型”原乡</strong>：将侧装扁三角形足陶鼎、袋足鬶、陶甗、刻槽盆与折腹盆与北方龙山文化比对，学界将其主体源头锁定在豫东、鲁西南、皖北交界的<strong>龙山文化王油坊类型（造律台类型）</strong>。气候冷干波动、黄河泛滥及中原与海岱部族格局变动，是推动其南下的主要外因。</li>
+          <li><strong>F12 地面木骨泥墙房址与干栏木桩并存</strong>：2011—2012 年山东大学发掘的 F12 房址位于高亢坡地，东西长约 13 米、南北宽约 4 米（主体约 52 ㎡，含室外活动面与散水超 200 ㎡），为两开间地面木骨泥墙红烧土建筑，两间互不相通，西间西北部设长径约 95 厘米的椭圆形灶址。同期遗址北部古湖岸仍分布水滨干栏式木桩群，证实南北营造技艺在同一聚落内共存。</li>
+          <li><strong>墓葬极简化揭示神权瓦解与社会重组</strong>：广富林期墓葬全为长 2.0—2.4 米、宽约 0.6 米、深仅 15—32 厘米的浅土坑单人墓，间距疏散、头向杂乱，绝大多数无随葬品，有随葬品者最多仅 8 件日用陶器或纺轮（多置墓主右侧下肢旁），极少数见罕见屈肢葬。玉礼等级体系至此彻底退出历史舞台。</li>
+          <li><strong>多学科互证与多轮移民格局的开端</strong>：体质人类学与长江下游古 DNA 研究支持距今 4000 年前后伴随器物传播存在真实的北方人群迁入与基因混融，且广富林地层未发现大规模暴力屠杀或毁城焚烧迹象。</li>
+        </ul>
+        <div class="callout"><strong>【展陈执行方案】</strong>展线依“王油坊溯源→南北建筑对照→墓葬等级巨变”展开：核心区对照陈列广富林侧装三角足陶鼎与良渚鱼鳍形足陶鼎，展示 F12 房址 13m×4m 平面测绘图与 95cm 椭圆灶复原模型，并以“良渚大墓 vs 广富林浅坑墓”随葬品统计表呈现社会结构转型。</div>
+        <div class="callout callout-thesis"><strong>【核心考证提要】</strong>广富林文化的核心历史意义在于双重转向：空间上，它是豫东鲁西南王油坊人群南下并与江南土著和平混居的考古标本；制度上，浅坑、无玉、极简随葬的墓葬形态，标志着长江下游告别了高度集权的良渚神权古国，转入去中心化、实用导向的世俗聚落时代。</div>
+      </article>
+
+      <!-- Chapter 05 -->
+      <article class="chapter-block">
+        <div class="card-top">
+          <h3 class="card-title">专题 05 · 从未央宫同制地砖到“广富林市”的制度演进</h3>
+          <span class="card-meta">文献记载 / 考古实证 / 当代营造</span>
+        </div>
+        <div class="meta-line">东周两汉考古发现、宋元政区与明清花布贸易网</div>
+        <figure class="chapter-figure">
+          <img src="assets/images/05_song_fulin_town.png" alt="宋元明清水运市井与广富林市风物意象" />
+          <figcaption>图 05 · 宋元明清水运市井与广富林市风物意象</figcaption>
+        </figure>
+        <p class="prose">进入历史时期后，地下考古遗存与历代政书方志构成双线互证：东周青铜礼器与两汉官署地砖改写了秦汉以前松江荒僻的刻板印象，而唐代华亭建县、两宋市舶务位移、元代升府立县，以及明清《松江府志》中“广富林市”的位阶定名，则完整勾勒出江南基层水运市镇的演变轨迹。</p>
+        <ul class="bullet-list">
+          <li><strong>东周铸铜、汉代官署地砖与逾 600 口古井</strong>：东周层出土春秋晚期楚风浓厚的<strong>青铜棘刺纹尊</strong>（高约 24.4 厘米）及铸铜石范、陶范；两汉层并无考古报告证实的“陶窑群”，真正重磅出土物是与西汉长安城未央宫官署同制的<strong>“子母企口地砖”</strong>及绳纹板瓦、筒瓦。全遗址累计发现历代古水井<strong>逾 600 口</strong>（仅 2009、2010、2012 三年即清理 603 口）。</li>
+          <li><strong>唐置华亭县与两宋市舶务的空间位移</strong>：唐天宝十载（751 年），吴郡太守赵居贞奏割昆山、嘉兴、海盐三县置华亭县（《元和郡县图志》卷二十五）。北宋政和三年（1113 年）七月，朝廷于<strong>华亭县城</strong>初设华亭市舶务监管外港青龙镇；南宋建炎四年（1130 年）因内河转驳不便<strong>移治青龙镇</strong>（《宋会要辑稿·职官四四》）。元至元十四年（1277 年）升华亭府（次年改松江府），至元二十九年（1292 年）析东北五乡置上海县。</li>
+          <li><strong>方志逐字核校与明清“市”“镇”制度辨析</strong>：南宋《绍熙云间志》（1193 年）仅录青龙一镇，全书未载富林。元至正二十三年（1363 年）杨维桢《干山志》首载“皇甫林”；明正德七年（1512 年）顾清《松江府志》卷九始载：“<strong>广富林市，在三十八保，后带九峰，前迤平畴，仕族曹氏家焉。乡先辈陆润玉厘为十景，各系以诗。</strong>”按明清江南制度，称“市”不称“镇”指未设巡检司与税课局的基层定期水运集市，迟至晚清民国才渐称广富林镇。</li>
+          <li><strong>松江布经济网节点与 2008 年整村动迁</strong>：南宋棉作传至乌泥泾、元贞年间黄道婆革新纺车后，明清松江形成“东部高乡植棉、西部低乡以织助耕”的分工格局，标布、扣布、三梭布与紫花布行销海内。广富林扼沈泾塘—辰山塘—顾会浦水网，充当西部农家纱布对接府城西门大布市的前沿收放节点。2008 年起原属方松街道的广富林村启动分批集体征地与动迁安置（2015 年 7 月 15 日析设广富林街道）。</li>
+        </ul>
+        <div class="callout"><strong>【展陈执行方案】</strong>以“考古实物 × 古籍影印”双轨排布，对照陈列春秋青铜棘刺纹尊、汉代子母企口地砖、三种筑井剖面模型，与 1193 年《绍熙云间志》、1363 年《干山志》水路路线图、1512 年《正德松江府志》卷九书影及明清市镇层级对比表。</div>
+        <div class="callout callout-thesis"><strong>【核心考证提要】</strong>从两汉未央宫同制企口地砖与逾 600 口古井，到南宋《绍熙云间志》的未予登载、元代《干山志》的“皇甫林”地标，再到 1512 年正式定名的“广富林市”，文献与地层的互相校验完整还原了这片聚落作为松江府西北水运收放节点的兴衰实况。</div>
+      </article>
+
+      <!-- Chapter 06 -->
+      <article class="chapter-block">
+        <div class="card-top">
+          <h3 class="card-title">专题 06 · 西晋二陆、富林二曹与陈子龙史料考辨</h3>
+          <span class="card-meta">文献记载 / 考古实证</span>
+        </div>
+        <div class="meta-line">一手文献核校下的松江士人谱系与出版功业</div>
+        <figure class="chapter-figure">
+          <img src="assets/images/06_figures_yunjian.png" alt="云间文脉陆机华亭鹤与陈子龙风骨意象" />
+          <figcaption>图 06 · 云间文脉：陆机华亭鹤与陈子龙寒梅风骨意象</figcaption>
+        </figure>
+        <p class="prose">松江文脉贯穿魏晋至明清，但长期以来地方通俗读物与景区解说中混杂了不少时间错置与交游附会。对照《晋书》《世说新语》《云间志略》及陈子龙亲撰《农政全书·凡例》，剥离二手演绎后的真实史料，反而更具历史质感。</p>
+        <ul class="bullet-list">
+          <li><strong>西晋“云间二陆”与《平复帖》书写时空纠偏</strong>：建安二十四年（219 年）陆逊封华亭侯；280 年吴亡后陆机（261—303）、陆云（262—303）退居华亭十年，作《辩亡论》《文赋》。289 年二陆入洛，陆云对“云间陆士龙”开启松江“云间”雅称；303 年二陆遇害，临刑叹“欲闻华亭鹤唳，可复得乎”。据启功及故宫研究，草隶真迹《平复帖》（通行释文 84 字，故宫计残损字位作 86 字）因言及“临西”“寇乱”，实写于<strong>289 年入洛后约 300—303 年的洛阳</strong>，并非隐居九峰时作；帖中以第三人称向友人关切多病友人“彦先”（启功考为贺循，徐邦达疑为全彦先）之疾。</li>
+          <li><strong>明代“富林二曹”与沈周《神交集》实证</strong>：曹泰（1454 进士）与<strong>从弟（堂弟，非亲兄弟）</strong>曹时中（1432—1521，1469 进士，官至浙江按察司海道副使，号定庵/节庵）合称“富林二曹”。曹时中营建西园（内有宜晚堂）。据《云间志略》，曹时中与沈周<strong>“终身不识面，而诗筒往来不绝”</strong>，闻沈周讣告后将其历年寄诗辑成《神交集》，切勿虚构沈周、文徵明常赴西园当面雅集。同乡布衣诗人陆润玉（曾为沈周家塾蒙师）作《富林十景》，其女陆娟亦工诗。</li>
+          <li><strong>陈子龙编刻《农政全书》始末（1635—1639 年）</strong>：据陈子龙亲撰《农政全书·凡例》，徐光启于 1633 年去世，<strong>崇祯八年（1635 年）</strong>陈子龙主动从徐光启<strong>次孙徐尔爵</strong>（长孙名徐尔觉）处借稿抄录，呈应天巡抚张国维与松江知府方岳贡出资；张国维委陈子龙润饰，陈邀谢廷祯、张密协校，厘定十二目六十卷（“删十之三，增十之二”），<strong>1639 年</strong>刊行平露堂首刻本。</li>
+          <li><strong>陈子龙归葬广富林与夏完淳精准生卒</strong>：顺治四年（1647 年）五月十三日，陈子龙于松江跨塘桥投水殉国，次日门人<strong>王沄</strong>（勿讹作“王橒”）与轿夫吴酉秘葬广富林陈氏祖茔。清廷于<strong>1776 年</strong>追谥“忠裕”并修墓；<strong>1789 年</strong>建沅江亭；<strong>约 1801 年</strong>王昶、陈廷庆倡建陈夏二公祠。弟子夏完淳（1631 年 10 月 4 日—1647 年 10 月 16 日）同年就义南京，年仅<strong>十七虚岁（十六周岁）</strong>。</li>
+        </ul>
+        <div class="callout"><strong>【展陈执行方案】</strong>按“正史原典对照”布展：并列《平复帖》局部与启功 84 字/故宫 86 字释文考据板、《云间志略》曹时中与沈周《神交集》书影、陆润玉《富林十景》诗选及平露堂本《农政全书·凡例》原件影印。</div>
+        <div class="callout callout-thesis"><strong>【核心考证提要】</strong>剥离二手网文的演义之后，一手古籍中的云间士人反而更加立体：《平复帖》是陆机客居洛阳乱世的问疾手札，曹时中与沈周以终身未面的诗筒唱和成就《神交集》，而陈子龙不仅是殉国词宗，更是 1635—1639 年间主动抢救并定型《农政全书》的总编纂者。</div>
+      </article>
+
+      <!-- Chapter 07 -->
+      <article class="chapter-block">
+        <div class="card-top">
+          <h3 class="card-title">专题 07 · “皇甫林”音转考、知也寺辨伪与松江非遗</h3>
+          <span class="card-meta">文献记载 / 民间传说 / 当代营造</span>
+        </div>
+        <div class="meta-line">地名源流、民间传说与信仰建筑的事实区隔</div>
+        <figure class="chapter-figure">
+          <img src="assets/images/07_legend_zhiye_temple.png" alt="知也禅寺与江南水乡信仰空间意象" />
+          <figcaption>图 07 · 知也禅寺与江南水乡信仰空间意象</figcaption>
+        </figure>
+        <p class="prose">松江地方记忆由可考文献与口耳相传的民俗共同构成。本专题一方面依据元明方志与老派吴语音韵厘清“皇甫林→广富林”的演变路径，另一方面严格划定历史信史与民间传说的分界，澄清知也禅寺、宗教庙宇群与骨针雕塑各自的真实来历。</p>
+        <ul class="bullet-list">
+          <li><strong>“皇甫林→广富林”四重文献考辨</strong>：目前最早文献为元至正二十三年（1363 年）杨维桢单篇游记《干山志》中的“皇甫林西小溪”（区别于 1786 年清周厚地十六卷《干山志》）。老派松江吴语“皇”与“广”声韵相近、“甫”与“富”读音几同，至明正德七年（1512 年）《松江府志》正式定名“广富林市”，清《嘉庆松江府志》仍注明“一名皇甫林”。</li>
+          <li><strong>“大致高僧”与知也禅寺的信史核查</strong>：遍查南宋《绍熙云间志》及明清正德、崇祯、嘉庆《松江府志·寺观》全目，均无“大致高僧”或“知也禅寺”记载。该故事系当代《方松街道志》作为民间传说采录，园区现存纯木构仿唐知也禅寺系 <strong>2013 年 5 月竣工、6 月 1 日率先对外开放</strong>的现代新建建筑，绝非唐代原址古刹。</li>
+          <li><strong>当代宗教景观群与 27 米骨针雕塑辨析</strong>：广富林原址并无大型三元宫、城隍庙、关帝庙或古塔遗存，园区内约 2015—2017 年建成的富林塔、三元宫、城隍庙、关帝庙均属当代新建民俗展示建筑群；骨针广场高约 <strong>27 米</strong>的白色骨针雕塑，造型原型直接提取自遗址新石器时代地层真实出土的磨制骨针。</li>
+          <li><strong>松江本土非遗技艺活态梳理</strong>：国家级非遗“顾绣”、手工织造“松江布”、农耕民俗“叶榭舞草龙”与江南吹打乐“十锦细锣鼓”，共同保存了松江原生的地方工艺与礼俗传统。</li>
+        </ul>
+        <div class="callout"><strong>【展陈执行方案】</strong>设“地名音转互动台”串联杨维桢 1363 年泛舟路线与松江吴语语音标本；设“信史与传说分界墙”并置《嘉庆松江府志·寺观》书影与 2013 年知也禅寺落成档案；配套展出顾绣、松江土布与十锦细锣鼓样本。</div>
+        <div class="callout callout-thesis"><strong>【核心考证提要】</strong>尊重地方民俗不必将其包装成虚假古迹：“皇甫林”转写“广富林”有 1363 年与 1512 年两部文献确凿衔承；而大致高僧与知也禅寺归属当代方志采录的民间传说与 2013 年仿唐新建，如实标注界限，正是严肃文史展览的底线。</div>
+      </article>
+
+      <!-- Chapter 08 -->
+      <article class="chapter-block" style="border-bottom:none;">
+        <div class="card-top">
+          <h3 class="card-title">专题 08 · 饱水土遗址回填科学、双馆档案与建筑史评议</h3>
+          <span class="card-meta">当代营造 / 考古实证 / 文献记载</span>
+        </div>
+        <div class="meta-line">大遗址保护技术规范、主创更正与现状运营核实</div>
+        <figure class="chapter-figure">
+          <img src="assets/images/08_modern_underwater_museum.png" alt="当代广富林漂浮于富林湖面的水下博物馆屋顶意象" />
+          <figcaption>图 08 · 富林湖畔广富林文化展示馆屋顶水景意象</figcaption>
+        </figure>
+        <p class="prose">2008 年启动保护开发以来，广富林文化遗址形成“近 10 万㎡核心留白农田 + 水下文化展示馆 + 考古遗址展示馆 + 异地迁建及仿古园区”的复合形态。本专题逐一核校此前广为流传的主创建筑师误差与法定称号口径，并从岩土文保科学与建筑史双重视角解析园区争议。</p>
+        <ul class="bullet-list">
+          <li><strong>江南高地下水位土遗址的“回填留白”科学</strong>：核心保护区近 10 万㎡（约 150 亩）维持稻田与湿地，并非弃而不掘，而是受长三角饱水软土理化边界制约。若效仿西安兵马俑/半坡敞开露明，将诱发<strong>干缩龟裂坍塌、毛细蒸发可溶盐酥碱粉化、厌氧环境破坏致铁硫氧化与有机质腐朽</strong>三重不可逆病害。依据 ICOMOS《洛桑宪章》与《中国文物古迹保护准则》，“测绘→土工布隔离→分层回填→地表种植浅根系水稻覆土缓冲”是目前干预最小的国际通行保护方案。</li>
+          <li><strong>“双馆”主创纠偏与精确建筑档案</strong>：① <strong>广富林文化展示馆（水下博物馆，2018.6.26 试运行）</strong>：实由 <strong>CCDI 悉地国际</strong>设计，主创建筑师为<strong>洪斌、杨铭杰</strong>（非邢同和；邢同和在松江代表作为云间会堂）。三组水上建筑总建面 <strong>40,073 ㎡</strong>（文化展示馆单组约 1.45 万㎡，局部展厅位于水下约 2 米），另建湖底人防车库 <strong>42,600 ㎡</strong>（约 800 个车位）。② <strong>广富林考古遗址展示馆（2020.9.26 开馆）</strong>：由<strong>华建集团上海院（SIADR）刘江黎</strong>主创、法方团队研制陶土复合外立面，总建面 <strong>12,300 ㎡</strong>、展陈面积 <strong>2,960 ㎡</strong>，展出 <strong>159 组</strong>原真文物（含 3 件楚风东周青铜尊；网传“296 件”系误读展陈面积）及经<strong>机械切割 + 套箱整体搬迁</strong>进入室内的山东大学 F12 房址。</li>
+          <li><strong>朵云书院主创纠偏与“绞圈房子 vs 徽派风貌”之争</strong>：朵云书院广富林店（2018.6.26 开业）本体为从<strong>安徽黄山歙县</strong>编号落架迁建的 1,600 余㎡“明代高房”，室内改造实由<strong>顾忆（无设建筑 Not a Studio）</strong>操刀（非俞挺 / Wutopia Lab），重塑旱庭院“松石境”与水庭院“水云乡”。建筑史界指出松江本土民居实为<strong>“绞圈房子”</strong>（口/日字合院、观音兜山墙、砖雕仪门、蚌壳窗，乃近代石库门之源），围绕泛徽派风貌与异地落架迁建存在持续的专业讨论。</li>
+          <li><strong>法定保护定级、面积分层与 2026 年闭馆动态</strong>：遗址为国务院 <strong>2013 年 3 月 5 日核定、5 月 3 日公布</strong>的第七批国保单位（7-0136-1-136），景区于 2020 年 11 月获评<strong>国家 4A 级景区</strong>，<strong>尚未列入“国家考古遗址公园”名录</strong>。空间分层：探明 20 万㎡、核心保护区约 10 万㎡（150 亩）、一期核心景区约 850 亩、宏观拓展规划约 1,600 亩。2021 年 6 月 1 日起户外公共区域免费开放；因内部调整，<strong>古陶艺术馆与木艺展示馆已自 2026 年 11 月 1 日起全面闭馆</strong>。</li>
+        </ul>
+        <div class="callout"><strong>【展陈执行方案】</strong>尾厅设“大遗址文保与建筑评议工作台”：对比西安干土与广富林饱水软土回填剖面，公开 CCDI、华建上海院与无设建筑的真实设计档案，并置松江本土“绞圈房子”测绘图与徽派马头墙剖面。</div>
+        <div class="callout callout-thesis"><strong>【核心考证提要】</strong>对待江南高地下水位大遗址，地表看似空白的 10 万平方米稻田恰是最科学的恒湿封存层；而如实厘清水下博物馆（CCDI 洪斌、杨铭杰）、考古馆（华建上海院刘江黎）与朵云书院（顾忆）的设计归属，并直面“松江绞圈房 vs 徽派风貌”及场馆运营变动，才是成熟公共展览应有的专业透明度。</div>
+      </article>
+    </section>
+
+    <!-- ================================================================
+         第四部分：十处地标真迹对照档案
+         ================================================================ -->
+    <section>
+      <div class="part-head">
+        <div class="part-kicker">PART 04 · AUTHENTICITY & ARCHITECTURAL ARCHIVE</div>
+        <h2 class="part-title">四、园区十处地标“真迹 vs 当代营造”透明档案</h2>
+        <p class="part-lead">按实际产权、建造年代与设计团队对园区十处核心地标逐一归类，明晰地下原真遗址、原址墓园、异地迁建古宅与当代新建建筑之间的边界。</p>
+      </div>
+
+      <article class="card">
+        <div class="card-top"><h3 class="card-title">1. 核心考古遗址保护区（地下文化层）</h3><span class="stamp stamp-auth">地下真迹 · 回填留白</span></div>
+        <p class="prose"><strong>真实属性：</strong>考古探明总面积约 20 万㎡，1961—2015 年累计发掘约 7 万㎡；核心保护区近 10 万㎡（约 150 亩）按“发掘记录→铺设土工布→分层回填→地表种植浅根系水稻”的国际规范原状封存。2013 年 3 月 5 日国务院核定、5 月 3 日公布为第七批国保单位（7-0136-1-136）；景区 2020 年 11 月获评国家 4A 级景区，目前尚未列入“国家考古遗址公园”名录。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h3 class="card-title">2. 广富林第 12 号史前房址（F12）及 159 组文物</h3><span class="stamp stamp-auth">考古真迹 · 馆藏实物</span></div>
+        <p class="prose"><strong>真实属性：</strong>陈列于广富林考古遗址展示馆的原真出土遗存。常设展精选 <strong>159 组</strong>代表性文物（含 3 件楚风浓厚的春秋青铜尊、侧装三角足陶鼎、袋足鬶、汉代三层井沿水井等；网传“296 件”系误读展陈面积 2,960 ㎡）；正厅核心展项为山东大学 2011—2012 年发掘的 F12 两开间红烧土房址（13m×4m），经机械切割与套箱加固整体搬迁入馆。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h3 class="card-title">3. 陈子龙墓园（广富林陈氏祖茔）</h3><span class="stamp stamp-auth">原址历史 · 文保重修</span></div>
+        <p class="prose"><strong>真实属性：</strong>1647 年五月十三日陈子龙于跨塘桥投水殉国，次日门人<strong>王沄</strong>与轿夫吴酉寻骸秘葬广富林陈氏祖茔。1776 年追谥“忠裕”并修墓，1789 年建沅江亭，约 1801 年建陈夏二公祠。墓园“文革”损毁后，1987 年重列市级文保单位，1988 年按原址旧貌重修，墓域选址与文脉确凿。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h3 class="card-title">4. 骨针广场巨型白色骨针雕塑</h3><span class="stamp stamp-auth">考古原型 · 当代地标</span></div>
+        <p class="prose"><strong>真实属性：</strong>当代公共艺术雕塑，高约 <strong>27 米</strong>（部分资料约称 30 米），其修长针身与针眼形制直接取材于遗址新石器时代地层真实出土的磨制骨针，在空间上起到区分外围景观区与核心地下留白保护区的界碑作用。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h3 class="card-title">5. 朵云书院·广富林店（明代高房）</h3><span class="stamp stamp-rel">异地迁建 · 真明代古宅</span></div>
+        <p class="prose"><strong>真实属性：</strong>从<strong>安徽黄山歙县</strong>整栋编号拆解、跨省运抵松江按原榫卯拼复的 1,600 余㎡明代徽派三进古宅。室内空间改造实际由<strong>无设建筑（Not a Studio）顾忆</strong>主持（非俞挺 / Wutopia Lab），2018 年 6 月 26 日开业，设旱庭院“松石境”与水庭院“水云乡”。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h3 class="card-title">6. 广富林文化展示馆（水下博物馆）</h3><span class="stamp stamp-mod">当代建筑 · CCDI 设计</span></div>
+        <p class="prose"><strong>真实属性：</strong>2018 年 6 月 26 日试运行，主体由 <strong>CCDI 悉地国际（洪斌、杨铭杰）</strong>设计（非邢同和）。三组大坡顶建筑总建面 <strong>40,073 ㎡</strong>（文化展示馆单组约 1.45 万㎡，局部展厅位于水下约 2 米），另建湖底人防车库 <strong>42,600 ㎡</strong>（约 800 个车位），主司通史沉浸式科普。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h3 class="card-title">7. 广富林考古遗址展示馆（三个巨型陶罐）</h3><span class="stamp stamp-mod">当代建筑 · 内藏真迹</span></div>
+        <p class="prose"><strong>真实属性：</strong>2020 年 9 月 26 日开馆，由<strong>华建集团上海建筑设计研究院（SIADR）刘江黎</strong>主持设计，法国设计师团队研制陶土复合外立面。由 3 个多曲面“陶罐”与 5 片“碎陶片”穹顶咬合构成，总建面约 <strong>12,300 ㎡</strong>，展示空间 <strong>2,960 ㎡</strong>。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h3 class="card-title">8. 知也禅寺（仿唐红墙古刹）</h3><span class="stamp stamp-mod">民间传说 · 2013 新建</span></div>
+        <p class="prose"><strong>真实属性：</strong>“晚唐大致禅师赈灾建知也寺”系当代《方松街道志》采集的民间口述传说，宋明清历代《松江府志·寺观》均无记载。园区现存纯木构仿唐寺院系 2008 年规划后全新建造，于 <strong>2013 年 5 月竣工、6 月 1 日率先对外开放</strong>。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h3 class="card-title">9. 三元宫 / 城隍庙 / 关帝庙 / 富林塔</h3><span class="stamp stamp-mod">当代新建宗教景观群</span></div>
+        <p class="prose"><strong>真实属性：</strong>考古发掘与历史方志均证实广富林原址并无大型同类遗存。这批建筑系 2015—2017 年参照仿晚唐与明清江南宫观规制全新营造，2018 年 6 月 26 日随一期开放；2021 年 6 月 1 日起户外公共区域免费通行。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h3 class="card-title">10. 集贤坊及部分场馆现状（含 2026 闭馆更新）</h3><span class="stamp stamp-mod">徽派风貌 · 现状更新</span></div>
+        <p class="prose"><strong>真实属性：</strong>得名于明清“集贤乡”，集中分布异地收建及仿造的徽浙古建群落（含陈子龙纪念馆）。<strong>最新现状：</strong>原开放的<strong>古陶艺术馆</strong>与<strong>木艺展示馆</strong>因景区内部调整，已自 <strong>2026 年 11 月 1 日起全面闭馆</strong>，不再对外开放。</p>
+      </article>
+
+      <div class="callout callout-thesis">
+        <strong>建筑史评议 · 松江“绞圈房子”与徽派风貌之争：</strong>松江及上海郊区传统民居以“绞圈房子”为主流（首见 1883 年《松江方言教程》），呈口字或日字合院，采用圆弧起翘的观音兜山墙、砖雕仪门、天井与蚌壳窗，乃近代里弄石库门的本土源头之一。广富林遗址公园则大面积采用了皖南徽派马头墙语汇并跨省迁建徽派古宅。学界批评者认为这冲淡了松江本土民居辨识度，支持者则肯定其对濒危古木构的抢救与公共文化客厅价值；展陈如实标出建筑原址、迁建年份与风格归属，即可避免误读。
+      </div>
+    </section>
+
+    <!-- ================================================================
+         第五部分：文史实证十六问
+         ================================================================ -->
+    <section>
+      <div class="part-head">
+        <div class="part-kicker">PART 05 · EVIDENCE-BASED Q&A</div>
+        <h2 class="part-title">五、广富林文史实证十六问</h2>
+        <p class="part-lead">针对大众传播中最易混淆的十六项地质、考古、方志与文保问题，直接给出一手实证依据与核查结论。</p>
+      </div>
+
+      <article class="card">
+        <div class="card-top"><h3 class="card-title">01. 四千年前的陆家嘴与外滩在哪里？“冈身”三冈自西向东如何排列？</h3><span class="card-meta">地质实证</span></div>
+        <p class="prose"><strong>尚在东海浅海与潮滩之下。</strong>距今 6500—4000 年间，长江泥沙与贝壳碎屑堆筑出全长约 130 公里的古海岸线“冈身”。须纠正民间顺口溜的倒置：吴淞江以南自西向东（成陆由早到晚）准确排列为<strong>沙冈（6800—6000 年）→ 紫冈（5800—5500 年）→ 竹冈（4200—4000 年）→ 横泾冈（约 3240 年）</strong>。广富林位于沙冈以西，约 6000—5500 年前脱海成陆；而冈身以东的外滩与浦东大部，直至唐宋以后才陆续成陆。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h3 class="card-title">02. 松江九峰形成于何时？天马山还是西佘山才是上海最高峰？</h3><span class="card-meta">地质实证</span></div>
+        <p class="prose"><strong>锆石 U-Pb 定年证实九峰形成于晚侏罗世至早白垩世（距今约 1.5 亿—1.3 亿年），并非旧说 7000 万年前</strong>，岩性为流纹岩、流纹英安岩、正长斑岩与凝灰岩。须统一高程基准（吴淞高程 = 1985 国家高程 + 1.6007 米）：<strong>全上海市域绝对最高点是杭州湾大金山岛（103.70 米，国家高程）</strong>；陆域方面，旧志按自然地面以天马山 98.2 米居首（西佘山自然地面 97.2 米），2017 年《上海市第一次地理国情普查公报》将含山顶基座的西佘山复测为 100.8 米（吴淞高程，约合 99.2 米国家高程），列全市陆域第一。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h3 class="card-title">03. 广富林泥土里的北方“小米”，真是四千年前黄淮移民种下的吗？</h3><span class="card-meta">考古实证</span></div>
+        <p class="prose"><strong>不是——这是一处必须纠正的重大时代错置。</strong>据国家社科基金重大项目对全遗址 <strong>1,887 份浮选土样</strong>的统计，广富林共提取炭化稻基盘约 72,308 个，自始至终以水稻为绝对主粮；<strong>炭化粟（小米）、黍（黄米）仅在极少数周代（东周）遗迹中偶见，并未在距今 4000 年的广富林文化层中形成种植记录</strong>。这恰恰说明黄淮王油坊移民南迁后在生计上迅速完成了彻底的生态本土化，全面转向稻作。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h3 class="card-title">04. 广富林先民吃什么肉？为什么这里鹿骨远多于良渚古城？</h3><span class="card-meta">考古实证</span></div>
+        <p class="prose"><strong>广富林动物骨骼以野生鹿科（麋鹿、水鹿、梅花鹿、獐）占绝对优势，家猪次之</strong>；与余杭良渚古城核心区（家猪占 70%—90%、鹿仅 5%—6%）的集约化圈养模式形成鲜明反差，反映广富林维持了“稻作 + 湿地广谱渔猎”的弹性生业。国家社科重大项目中期报告还确认广富林真实出土了<strong>多个体的亚洲象头骨与胫骨、虎肱骨</strong>及本土绝灭野生种<strong>圣水牛（Bubalus mephistopheles）</strong>（注：“30 个水牛脚印”出自浙江临平茅山遗址，非上海广富林）。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h3 class="card-title">05. 广富林良渚层上真的通篇压着一层“海相蓝色淤泥”吗？</h3><span class="card-meta">地质实证</span></div>
+        <p class="prose"><strong>须严格区分单点地层与区域气候证据。</strong>据《考古》2008 年第 8 期简报，广富林台地主探方中广富林文化层常直接叠压良渚层，自然淤泥层主要发育在低洼沟槽与边缘钻孔中。王张华团队（2018，《QSR》）4500 年前超强台风风暴潮海相实证主要出自<strong>浙江宁波鱼山遗址</strong>；广富林本地海相微体化石集中于 7000—6000 年基底与 5000 年前 T0639 过渡层（张玉兰，2003）。结合张海伟等（2021）4345—4324 年前极端降雨与随后干冷期，良渚解体系复合水文胁迫叠加单一稻作与神权体制脆弱性的结果。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h3 class="card-title">06. 广富林究竟发掘了 2.5 万还是 7 万平方米？1958 年是如何发现的？</h3><span class="card-meta">考古实证</span></div>
+        <p class="prose"><strong>1958 年秋</strong>村民开挖沟通施家浜与辰山塘的新河道时翻出陶片石器；<strong>1961 年 9 月</strong>黄宣佩、孙维昌等首次试掘准确为 <strong>73 平方米</strong>（《考古》1962 年第 9 期）。“2.4 万/2.5 万㎡”系 2008 年勘探面积或 2010 年前旧口径；经 2008—2015 年联合大规模发掘，<strong>1961—2015 年全周期累计发掘面积实际约 7 万平方米</strong>，探明总面积约 20 万平方米，核心留白保护区近 10 万平方米。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h3 class="card-title">07. 侧装三角足陶鼎说明什么？“钱山漾文化”与广富林有何关系？</h3><span class="card-meta">考古实证</span></div>
+        <p class="prose"><strong>侧装扁三角形足陶鼎与袋足鬶、陶甗直接指向豫东、鲁西南、皖北的龙山文化王油坊类型</strong>，是 2006 年 6 月 15—16 日命名“广富林文化”（AMS 碳十四测年距今约 4100—3900 年）的核心标尺。2014 年 11 月学界进一步将浙江湖州钱山漾遗址第四层（距今 4400—4200 年）独立命名为<strong>钱山漾文化</strong>。广富林底层亦发现钱山漾过渡遗存与早期竹编护壁水井，确立环太湖<strong>马家浜→崧泽→良渚→钱山漾→广富林→马桥</strong>六段式序列。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h3 class="card-title">08. 吴淞江为何从“唐阔二十里”淤成平陆？“黄浦夺淞”靠什么破解死局？</h3><span class="card-meta">地质实证</span></div>
+        <p class="prose"><strong>根源在于河口感潮的“涨淤落不刷”泥沙动力学机制。</strong>吴淞江纵比降极缓，涨潮时高含沙倒灌、落潮无力冲沙，叠加围垦削弱纳潮量，至明初几乎淤平。明永乐元年（1403 年），夏原吉采纳松江华亭人<strong>叶宗行</strong>（今闵行浦江镇叶家行）之策，拓浚范家浜约四万米“掣淞入浦”，汇流多股水系显著增强落潮剪切流速，使黄浦江“不浚自深”跃为主干水道，推动上海航运中心东移。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h3 class="card-title">09. “皇甫林”最早见于哪部文献？知也禅寺是唐代古寺吗？</h3><span class="card-meta">文献记载</span></div>
+        <p class="prose"><strong>最早见于元至正二十三年（1363 年）杨维桢单篇游记《干山志》</strong>：“过沈泾，至皇甫林西小溪，蛇行六七里”（区别于 1786 年周厚地十六卷《干山志》）。因吴语音近，至 1512 年《正德松江府志》卷九定型为“广富林市”。至于“晚唐大致禅师建知也寺”，遍查宋明清历代《松江府志·寺观》均无记载，属当代《方松街道志》采集的民间传说；园区现存仿唐知也禅寺系 <strong>2013 年 5 月竣工、6 月 1 日开放的现代新建建筑</strong>。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h3 class="card-title">10. 陆机是在九峰写下《平复帖》的吗？陈子龙如何促成《农政全书》刊行？</h3><span class="card-meta">文献记载</span></div>
+        <p class="prose">① 启功及故宫研究指出，《平复帖》（通行释文 84 字，故宫计残损字位作 86 字）因言及“临西”“寇乱”，实写于陆机 289 年入洛后约公元 300—303 年的洛阳，而非隐居九峰之时；信中以第三人称向友人关切“彦先”（启功考为贺循，徐邦达疑为全彦先）之疾。② 据《农政全书·凡例》，1635 年系陈子龙主动从徐光启<strong>次孙徐尔爵</strong>（长孙为徐尔觉）处借稿，呈张国维、方岳贡出资，偕谢廷祯、张密删十之三、增十之二，1639 年刊成六十卷平露堂本。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h3 class="card-title">11. 朵云书院广富林店是谁改造的？松江本土老房子原本长什么样？</h3><span class="card-meta">当代营造</span></div>
+        <p class="prose"><strong>室内空间改造设计师实为无设建筑（Not a Studio）创始人顾忆，并非俞挺（Wutopia Lab）。</strong>建筑本体是从安徽黄山歙县编号落架迁建的 1,600 余㎡“明代高房”，顾忆重塑旱庭院“松石境”与水庭院“水云乡”。松江与上海本土传统民居实为<strong>“绞圈房子”</strong>——四面屋顶首尾相扣围合天井，山墙呈柔和圆弧状的“观音兜”，内设砖雕仪门与蚌壳窗，近代上海石库门即脱胎于此。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h3 class="card-title">12. 谁设计了水下博物馆？为何核心保护区地面只留一片稻田不敞开展示？</h3><span class="card-meta">当代营造</span></div>
+        <p class="prose"><strong>水下文化展示馆由 CCDI 悉地国际（洪斌、杨铭杰）设计，并非邢同和</strong>，三组水上建筑总建面 40,073 ㎡（另配湖底人防车库 42,600 ㎡）。核心保护区近 10 万㎡维持农田，是江南高地下水位饱水土遗址的刚性约束：若敞开露明，孔隙水散失、毛细盐析与富氧环境会迅速引发<strong>干缩龟裂、盐析酥碱粉化与有机质氧化腐朽</strong>。依据《洛桑宪章》与《中国文物古迹保护准则》，“测绘→土工布隔离→分层回填→地表种植浅根系水稻”是目前干预最小的恒湿封存方案。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h3 class="card-title">13. 考古遗址展示馆如何把四千年前的 F12 泥墙房“搬”进室内？</h3><span class="card-meta">考古实证</span></div>
+        <p class="prose"><strong>依托三维激光测绘、机械切割减块与套箱整体加固搬迁工艺。</strong>广富林考古遗址展示馆由华建集团上海院（SIADR）刘江黎主创、法方团队研制陶土外立面，2020 年 9 月 26 日开馆，展出 159 组原真出土文物。馆内正厅核心展项 F12 房址由山东大学团队于 2011—2012 年发掘，系 13m×4m 两开间红烧土房址（西间见 95cm 椭圆灶），经机械切割控制分块并套箱整体吊运入馆，在恒温恒湿室内实现无损复原。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h3 class="card-title">14. 广富林良渚墓葬与广富林期墓葬有何巨变？为何这里没有神徽玉琮王？</h3><span class="card-meta">考古实证</span></div>
+        <p class="prose"><strong>两套墓葬的对比直观记录了环太湖由神权古国向世俗移民社区的剧烈转型。</strong>良渚盛期上海地区的王级神徽玉琮、大玉璧集中出土于<strong>青浦福泉山</strong>；广富林良渚墓葬（2001—2005 年清理 32 座）多属基层平民聚落，仅见 M24 鹿钺纹陶尊、石钺及少量小件玉饰；约 5 件素面或纹饰退化琮形器（如 H1569:1）多见于后良渚灰坑。进入广富林文化期后，墓葬演变为深仅 15—32 厘米的浅土坑单人墓，头向杂乱、大多无随葬品（最多仅 8 件日用陶），玉礼器彻底绝迹。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h3 class="card-title">15. 为何正德《松江府志》称“广富林市”而不称“镇”？汉代真的有陶窑群吗？</h3><span class="card-meta">文献记载</span></div>
+        <p class="prose"><strong>明清方志中“市”与“镇”有严格的基层行政区隔。</strong>“镇”通常驻有巡检司或税课局（如青龙镇）；明正德七年（1512 年）定名的“广富林市”未驻官司机构，属松江府四级花布贸易网中的基层定期水运集市（晚清民国才渐称镇）。此外，历年发掘报告均无广富林“汉代陶窑群”的实证记录，汉代真正的重磅发现是<strong>与西汉长安城未央宫官署同制的“子母企口地砖”</strong>，以及全遗址累计逾 600 口的周汉唐宋古水井。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h3 class="card-title">16. “富林二曹”是什么亲缘关系？曹时中与沈周真在西园当面雅集过吗？</h3><span class="card-meta">文献记载</span></div>
+        <p class="prose"><strong>曹泰（1454 进士）与曹时中（1469 进士）是堂兄弟（从兄弟），而非亲兄弟；曹时中与沈周更从未谋面。</strong>据明清《云间志略》记载，致仕归隐广富林西园的曹时中喜作怀素草书，与吴门画派领袖沈周“<strong>终身不识面，而诗筒往来不绝</strong>”。一夕曹时中梦与沈周执手永诀，数日后讣告果至，遂将沈周历年寄赠诗稿（含赠题《西园》诗）辑成《神交集》。同乡布衣诗人陆润玉（曾为沈周家塾蒙师）另作《富林十景》，其女陆娟亦工诗。</p>
+      </article>
+    </section>
+
+    <footer class="book-footer">
+      <span>松江人文历史系列课题组 · 广富林学术考证修订版（2026 年 12 月校订）</span>
+      <span>完整勘误清单见 02-深度研究总报告/广富林的前世今生_史实考证勘误与修订报告.md</span>
+    </footer>
+
+  </main>
+
+</body>
+</html>
