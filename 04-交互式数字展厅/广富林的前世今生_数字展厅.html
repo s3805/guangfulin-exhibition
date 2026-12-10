@@ -99,7 +99,7 @@
     .mat-frame {
       background: var(--white);
       padding: 10px;
-      border: 1px solid var(--border-hair);
+      border: none;
       border-radius: 6px;
       box-shadow: var(--shadow-soft);
     }
@@ -107,7 +107,7 @@
     .mat-frame-sm {
       background: var(--white);
       padding: 6px;
-      border: 1px solid var(--border-hair);
+      border: none;
       border-radius: 5px;
     }
 
@@ -268,10 +268,7 @@
     }
 
     .hero-frame {
-      position: absolute;
-      inset: 20px;
-      border: 1px solid rgba(182, 139, 68, 0.28);
-      pointer-events: none;
+      display: none;
     }
 
     .hero-content {
@@ -443,22 +440,19 @@
       grid-template-columns: repeat(4, 1fr);
       gap: 18px;
       padding-top: 28px;
-      border-top: 1px solid var(--border-strong);
     }
 
     .stat-card {
       background: rgba(252, 251, 247, 0.94);
-      border: 1px solid var(--border-hair);
-      border-top: 3px solid var(--gold);
+      border: none;
       padding: 20px 22px;
       border-radius: var(--radius-sm);
       box-shadow: var(--shadow-soft);
-      transition: transform 0.3s var(--ease-museum), border-color 0.3s ease, box-shadow 0.3s ease;
+      transition: transform 0.3s var(--ease-museum), box-shadow 0.3s ease;
     }
 
     .stat-card:hover {
       transform: translateY(-3px);
-      border-top-color: var(--terracotta);
       box-shadow: var(--shadow-hover);
     }
 
@@ -751,8 +745,7 @@
 
     .strata-detail {
       background: var(--white);
-      border: 1px solid var(--border-hair);
-      border-top: 3px solid var(--terracotta);
+      border: none;
       border-radius: var(--radius-md);
       padding: 32px 36px;
       box-shadow: var(--shadow-soft);
@@ -1001,16 +994,16 @@
     .timeline-item {
       position: relative;
       background: var(--white);
-      border: 1px solid var(--border-hair);
+      border: none;
       border-radius: var(--radius-md);
       padding: 22px 24px;
       box-shadow: var(--shadow-soft);
-      transition: transform 0.24s var(--ease-museum), border-color 0.24s ease;
+      transition: transform 0.24s var(--ease-museum), box-shadow 0.24s ease;
     }
 
     .timeline-item:hover {
       transform: translateY(-3px);
-      border-color: var(--gold);
+      box-shadow: var(--shadow-hover);
     }
 
     .timeline-item::before {
@@ -1108,7 +1101,7 @@
       gap: 40px;
       align-items: center;
       background: var(--white);
-      border: 1px solid var(--border-hair);
+      border: none;
       border-radius: var(--radius-md);
       padding: 36px;
       box-shadow: var(--shadow-soft);
@@ -1349,7 +1342,7 @@
 
     .atlas-card {
       background: var(--white);
-      border: 1px solid var(--border-hair);
+      border: none;
       border-radius: var(--radius-md);
       padding: 20px 22px 24px;
       display: flex;
@@ -1357,21 +1350,12 @@
       justify-content: space-between;
       gap: 14px;
       box-shadow: var(--shadow-soft);
-      transition: transform 0.26s var(--ease-museum), box-shadow 0.26s ease, border-color 0.26s ease;
+      transition: transform 0.26s var(--ease-museum), box-shadow 0.26s ease;
     }
 
     .atlas-card:hover {
       transform: translateY(-3px);
       box-shadow: var(--shadow-hover);
-      border-color: var(--gold);
-    }
-
-    .atlas-card.type-authentic {
-      border-top: 3px solid var(--celadon);
-    }
-
-    .atlas-card.type-modern {
-      border-top: 3px solid var(--terracotta);
     }
 
     .atlas-thumb {
@@ -1569,15 +1553,13 @@
 
     .flip-front {
       background: var(--white);
-      border: 1px solid var(--border-hair);
-      border-top: 3px solid var(--terracotta);
+      border: none;
       box-shadow: var(--shadow-soft);
       padding: 14px 16px 18px;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: box-shadow 0.25s ease;
     }
 
     .flip-card:hover .flip-front {
-      border-color: var(--gold);
       box-shadow: var(--shadow-hover);
     }
 
@@ -1635,8 +1617,7 @@
     .flip-back {
       background: linear-gradient(160deg, #FCFBF7 0%, #F3EDE2 100%);
       color: var(--ink);
-      border: 1px solid var(--border-gold);
-      border-top: 3px solid var(--celadon);
+      border: none;
       transform: rotateY(180deg);
       box-shadow: var(--shadow-hover);
       padding: 22px 20px 18px;
@@ -1890,7 +1871,7 @@
     }
 
     /* ==========================================================================
-       13. Print / PDF Export Book Layout (全展开图文读本打印模式)
+       13. Print / PDF Export Book Layout (复刻原版 45 页全出血宣纸图文读本)
        ========================================================================== */
     #printBook {
       display: none;
@@ -1899,19 +1880,24 @@
     @media print {
       @page {
         size: A4 portrait;
-        margin: 15mm 16mm 17mm;
+        margin: 0;
       }
 
       html, body {
-        background: #FFFFFF !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #F7F3EA !important;
         color: #1E272C !important;
-        font-size: 10.2pt;
-        line-height: 1.65;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
+        font-family: var(--font-serif);
+        font-size: 9.4pt;
+        line-height: 1.66;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
 
       #plx-top,
+      #plx-corner-header,
+      #plx-intro-track,
       .site-nav,
       header.hero,
       section.section,
@@ -1922,209 +1908,673 @@
 
       #printBook {
         display: block !important;
+        width: 210mm;
       }
 
-      .pb-cover {
-        page-break-after: always;
-        break-after: page;
-        padding: 10mm 0 4mm;
-      }
-
-      .pb-kicker {
-        font-size: 9pt;
-        letter-spacing: 0.16em;
-        color: #8E3F26;
-        font-weight: 600;
-        margin-bottom: 6mm;
-        border-bottom: 1px solid #D9CEBA;
-        padding-bottom: 3mm;
-      }
-
-      .pb-cover-title {
-        font-family: "MaShanZhengLocal", "Songti SC", serif;
-        font-size: 38pt;
-        line-height: 1.15;
-        color: #1E272C;
-        margin-bottom: 4mm;
-      }
-
-      .pb-cover-sub {
-        font-family: var(--font-serif);
-        font-size: 13pt;
-        color: #3E625B;
-        margin-bottom: 6mm;
-      }
-
-      .pb-cover-img {
-        width: 100%;
-        max-height: 92mm;
-        object-fit: cover;
-        border: 1px solid #D9CEBA;
-        padding: 3px;
-        background: #F7F3EA;
-        margin-bottom: 6mm;
-      }
-
-      .pb-cover-lead {
-        font-size: 10pt;
-        color: #3D4A50;
-        line-height: 1.75;
-        margin-bottom: 6mm;
-        text-align: justify;
-      }
-
-      .pb-stats {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 4mm;
-        border-top: 1.5px solid #3E625B;
-        padding-top: 4mm;
-      }
-
-      .pb-stat {
-        background: #F7F3EA;
-        border: 1px solid #E2D9C8;
-        padding: 3mm;
-      }
-
-      .pb-stat-num {
-        font-family: var(--font-serif);
-        font-size: 13pt;
-        font-weight: 700;
-        color: #8E3F26;
-      }
-
-      .pb-stat-lbl {
-        font-size: 8.5pt;
-        font-weight: 600;
-        color: #1E272C;
-        margin: 1mm 0;
-      }
-
-      .pb-stat-note {
-        font-size: 7.8pt;
-        color: #556268;
-        line-height: 1.45;
-      }
-
-      .pb-part-head {
-        break-before: page;
-        page-break-before: always;
-        border-bottom: 1.5px solid #1E272C;
-        padding-bottom: 3mm;
-        margin-bottom: 6mm;
-      }
-
-      .pb-part-kicker {
-        font-size: 8.5pt;
-        letter-spacing: 0.14em;
-        color: #8E3F26;
-        font-weight: 600;
-      }
-
-      .pb-part-title {
-        font-family: var(--font-serif);
-        font-size: 18pt;
-        font-weight: 700;
-        color: #1E272C;
-        margin-top: 1mm;
-      }
-
-      .pb-card {
-        border: 1px solid #DFD6C5;
-        background: #FCFBF7;
-        padding: 4.5mm 5mm;
-        margin-bottom: 5mm;
-        break-inside: avoid;
-        page-break-inside: avoid;
-      }
-
-      .pb-card-head {
+      .bp-page {
+        width: 210mm;
+        height: 297mm;
+        background: #F7F3EA !important;
+        position: relative;
+        padding: 15mm 18mm 14mm;
+        overflow: hidden;
         display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 4mm;
-        margin-bottom: 2mm;
+        flex-direction: column;
+        break-after: page;
+        page-break-after: always;
       }
 
-      .pb-card-title {
-        font-family: var(--font-serif);
-        font-size: 12.5pt;
-        font-weight: 700;
-        color: #1E272C;
+      .bp-page:last-child {
+        break-after: auto;
+        page-break-after: auto;
       }
 
-      .pb-card-meta {
-        font-size: 8.5pt;
-        color: #8E3F26;
-        font-weight: 600;
-        white-space: nowrap;
-      }
-
-      .pb-img-row {
-        display: grid;
-        grid-template-columns: 58mm 1fr;
-        gap: 4.5mm;
-        align-items: start;
-        margin-top: 2mm;
-      }
-
-      .pb-img-row img {
-        width: 100%;
-        aspect-ratio: 16 / 10;
-        object-fit: cover;
-        border: 1px solid #D9CEBA;
-      }
-
-      .pb-chapter {
-        margin-bottom: 7mm;
-        padding-bottom: 5mm;
-        border-bottom: 1px dashed #D6CBB8;
-      }
-
-      .pb-chapter-img {
-        width: 100%;
-        max-height: 76mm;
-        object-fit: cover;
-        border: 1px solid #D9CEBA;
-        margin: 3mm 0 4mm;
-      }
-
-      .pb-list {
-        margin: 2.5mm 0 3mm 4.5mm;
+      .bp-page.bp-bleed {
         padding: 0;
       }
 
-      .pb-list li {
-        margin-bottom: 2mm;
-        text-align: justify;
-        font-size: 9.6pt;
+      .bp-running {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 7.8pt;
+        color: #8A867C;
+        padding-bottom: 3mm;
+        margin-bottom: 6mm;
+        border-bottom: 0.6pt solid #E2D9C8;
+        font-family: var(--font-sans);
       }
 
-      .pb-box {
-        background: #F4EFE4;
-        border-left: 2.5px solid #3E625B;
-        padding: 2.5mm 3.5mm;
-        margin-top: 2.5mm;
+      .bp-running-sec {
+        color: #A65236;
+        letter-spacing: 0.08em;
+      }
+
+      .bp-pagenum {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 6.5mm;
+        text-align: center;
+        font-size: 8pt;
+        color: #8D897E;
+        font-family: var(--font-serif);
+      }
+
+      .bp-kicker {
+        font-size: 8pt;
+        letter-spacing: 0.22em;
+        color: #A65236;
+        margin-bottom: 2.5mm;
+        font-family: var(--font-sans);
+      }
+
+      .bp-calli {
+        font-family: var(--font-calligraphy), "Kaiti SC", "Songti SC", serif !important;
+        font-weight: 400 !important;
+        color: #1A2328;
+        -webkit-text-stroke: 0.3px currentColor;
+        line-height: 1.24;
+      }
+
+      /* Cover Page (p.1) */
+      .bp-cover-art {
+        position: relative;
+        width: 100%;
+        height: 214mm;
+        overflow: hidden;
+        background: #EFE9DC;
+      }
+
+      .bp-cover-art img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center bottom;
+      }
+
+      .bp-cover-overlay {
+        position: absolute;
+        top: 28mm;
+        left: 0;
+        right: 0;
+        text-align: center;
+        z-index: 5;
+      }
+
+      .bp-cover-kicker {
+        font-size: 9pt;
+        letter-spacing: 0.36em;
+        color: #5C5B54;
+        margin-bottom: 6mm;
+        font-family: var(--font-serif);
+      }
+
+      .bp-cover-title {
+        font-family: var(--font-calligraphy), "Kaiti SC", "Songti SC", serif !important;
+        font-size: 46pt;
+        letter-spacing: 0.14em;
+        color: #1A2328;
+        -webkit-text-stroke: 0.55px #1A2328;
+      }
+
+      .bp-cover-foot {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 15mm 18mm 13mm;
+        background: #F7F3EA;
+      }
+
+      .bp-cover-sub {
+        text-align: center;
+        font-size: 12.5pt;
+        letter-spacing: 0.14em;
+        color: #263136;
+      }
+
+      .bp-cover-colophon {
+        display: flex;
+        justify-content: space-between;
+        font-size: 8.5pt;
+        color: #6B7377;
+        letter-spacing: 0.08em;
+      }
+
+      /* TOC (p.2) */
+      .bp-toc-title {
+        font-size: 20pt;
+        letter-spacing: 0.25em;
+        color: #1E272C;
+        margin: 4mm 0 9mm;
+        font-family: var(--font-serif);
+        font-weight: 600;
+      }
+
+      .bp-toc-row {
+        display: flex;
+        align-items: baseline;
+        gap: 3mm;
+        margin-bottom: 3.2mm;
+        font-size: 9.8pt;
+      }
+
+      .bp-toc-row.major {
+        margin-top: 4.5mm;
+        margin-bottom: 3.4mm;
+      }
+
+      .bp-toc-row.major .bp-toc-lbl {
+        font-family: var(--font-calligraphy), "Kaiti SC", "Songti SC", serif !important;
+        font-size: 13.5pt;
+        color: #1A2328;
+        letter-spacing: 0.06em;
+      }
+
+      .bp-toc-row.sub {
+        padding-left: 7mm;
         font-size: 9.2pt;
-        color: #2F3B40;
+        color: #465359;
+        margin-bottom: 2.3mm;
       }
 
-      .pb-box-thesis {
-        border-left-color: #8E3F26;
-        background: #F9F3EC;
+      .bp-toc-dots {
+        flex: 1;
+        border-bottom: 0.7pt dotted #BFB4A0;
+        transform: translateY(-1.5pt);
       }
 
-      .pb-timeline-item {
-        border-left: 2px solid #B68B44;
-        padding: 1.5mm 0 2.5mm 4mm;
-        margin-bottom: 3.5mm;
-        break-inside: avoid;
-        page-break-inside: avoid;
+      .bp-toc-pg {
+        font-family: var(--font-serif);
+        font-size: 9pt;
+        color: #556268;
       }
 
-      .pb-qa-grid {
+      /* Prologue Hall (p.3) */
+      .bp-seal-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 8mm;
+      }
+
+      .bp-seal {
+        width: 14.5mm;
+        padding: 2.5mm 1.5mm;
+        background: #9E4B30;
+        color: #FBF8F1;
+        font-size: 9.5pt;
+        line-height: 1.5;
+        text-align: center;
+        letter-spacing: 0.12em;
+        flex-shrink: 0;
+        border-radius: 1px;
+      }
+
+      .bp-stats-row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6mm;
+        margin: 8mm 0 9mm;
+      }
+
+      .bp-stat-col {
+        border-top: 1.2pt solid #A65236;
+        padding-top: 3.5mm;
+      }
+
+      .bp-stat-big {
+        font-size: 16pt;
+        font-weight: 600;
+        color: #1E272C;
+        line-height: 1.25;
+        margin-bottom: 2mm;
+      }
+
+      .bp-stat-big small {
+        font-size: 8.5pt;
+        font-weight: 400;
+        color: #556268;
+      }
+
+      .bp-stat-h {
+        font-size: 8.8pt;
+        font-weight: 600;
+        color: #1E272C;
+        margin-bottom: 1.5mm;
+        font-family: var(--font-sans);
+      }
+
+      .bp-stat-p {
+        font-size: 7.9pt;
+        color: #5C686E;
+        line-height: 1.55;
+        font-family: var(--font-sans);
+      }
+
+      .bp-legend-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4mm 10mm;
+        margin-top: 5mm;
+      }
+
+      .bp-legend-item {
+        display: flex;
+        align-items: center;
+        gap: 3mm;
+        font-size: 8.6pt;
+        color: #445158;
+        font-family: var(--font-sans);
+      }
+
+      /* Storyboard Prologue Spreads (p.4-8) */
+      .bp-story-art {
+        position: relative;
+        width: 100%;
+        height: 176mm;
+        overflow: hidden;
+        background: #EFE9DC;
+      }
+
+      .bp-story-art img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center bottom;
+      }
+
+      .bp-story-copy {
+        padding: 13mm 18mm 14mm;
+        background: #F7F3EA;
+        flex: 1;
+      }
+
+      .bp-story-title {
+        font-size: 24pt;
+        margin: 2mm 0 5mm;
+        line-height: 1.32;
+      }
+
+      .bp-story-p {
+        font-size: 10.5pt;
+        line-height: 1.85;
+        color: #38444A;
+        max-width: 158mm;
+        text-align: justify;
+      }
+
+      /* Strata Overview (p.9) */
+      .bp-strata-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 4.5mm 6mm;
+        margin-bottom: 2.2mm;
+        border-left: 3.5mm solid #8C6D46;
+        background: #EDE4D3;
+      }
+
+      .bp-strata-bar.c-tang     { border-left-color: #9C7A54; background: #EAE0CF; }
+      .bp-strata-bar.c-han      { border-left-color: #8A6949; background: #E7DDD0; }
+      .bp-strata-bar.c-zhou     { border-left-color: #3E625B; background: #E3DFD5; }
+      .bp-strata-bar.c-maqiao   { border-left-color: #B48A5A; background: #EAE0D0; }
+      .bp-strata-bar.c-gfl      { border-left-color: #A65236; background: #EAD8CC; }
+      .bp-strata-bar.c-flood    { border-left-color: #4D748A; background: #DBE5EA; }
+      .bp-strata-bar.c-liangzhu { border-left-color: #9E813B; background: #E8DFC5; }
+
+      .bp-strata-bar-left {
+        display: flex;
+        align-items: baseline;
+        gap: 4.5mm;
+      }
+
+      .bp-strata-bar-right {
+        text-align: right;
+        font-size: 8.4pt;
+        color: #4D585E;
+      }
+
+      /* Single Strata Page (p.10-16) */
+      .bp-s-top {
+        display: grid;
+        grid-template-columns: 82mm 1fr;
+        gap: 7mm;
+        margin-bottom: 6mm;
+      }
+
+      .bp-s-img {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        border: 0.6pt solid #D9CEBA;
         display: block;
+      }
+
+      .bp-cap {
+        font-size: 7.6pt;
+        color: #7D7A72;
+        margin-top: 2mm;
+        font-family: var(--font-sans);
+      }
+
+      .bp-s-mid {
+        display: grid;
+        grid-template-columns: 1fr 1.08fr;
+        gap: 8mm;
+        margin-bottom: 5mm;
+      }
+
+      .bp-subhead {
+        font-size: 9.2pt;
+        font-weight: 700;
+        color: #1E272C;
+        margin-bottom: 3mm;
+        font-family: var(--font-sans);
+      }
+
+      .bp-sq-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .bp-sq-list li {
+        position: relative;
+        padding-left: 4.5mm;
+        margin-bottom: 2.6mm;
+        font-size: 8.6pt;
+        line-height: 1.62;
+        color: #364247;
+        text-align: justify;
+        font-family: var(--font-sans);
+      }
+
+      .bp-sq-list li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 2mm;
+        width: 1.8mm;
+        height: 1.8mm;
+        background: #A65236;
+      }
+
+      .bp-box {
+        background: #EFE8D9;
+        border-left: 2.4pt solid #A65236;
+        padding: 3.8mm 5mm;
+        margin-top: auto;
+        margin-bottom: 3.5mm;
+      }
+
+      .bp-box-label {
+        font-size: 8.4pt;
+        font-weight: 700;
+        color: #A65236;
+        margin-bottom: 1.5mm;
+        font-family: var(--font-sans);
+      }
+
+      .bp-box p {
+        font-size: 8.5pt;
+        line-height: 1.62;
+        color: #38444A;
+        text-align: justify;
+        font-family: var(--font-sans);
+      }
+
+      /* Badges in Print */
+      .bp-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2mm;
+        margin: 2.5mm 0;
+      }
+
+      .bp-b {
+        font-size: 7.4pt;
+        padding: 0.6mm 2.2mm;
+        border: 0.6pt solid #B8A992;
+        color: #5A5248;
+        font-family: var(--font-sans);
+      }
+
+      .bp-b-arch   { color: #8E3F26; border-color: #C28A76; }
+      .bp-b-geo    { color: #2B524A; border-color: #7FA39B; }
+      .bp-b-doc    { color: #7E5D20; border-color: #C4A974; }
+      .bp-b-hypo   { color: #5C5549; border-color: #AAA295; }
+      .bp-b-legend { color: #6B4B6B; border-color: #B498B4; }
+      .bp-b-modern { color: #365061; border-color: #88A1B0; }
+
+      /* Timeline (p.17-21) */
+      .bp-tl-row {
+        display: grid;
+        grid-template-columns: 44mm 1fr;
+        gap: 6mm;
+        padding: 3.8mm 0;
+        border-bottom: 0.6pt solid #E3DAC9;
+      }
+
+      .bp-tl-row:last-of-type {
+        border-bottom: none;
+      }
+
+      .bp-tl-yr {
+        font-size: 8.6pt;
+        font-weight: 600;
+        color: #1E272C;
+        margin-bottom: 1.2mm;
+        font-family: var(--font-sans);
+      }
+
+      .bp-tl-era {
+        font-size: 7.8pt;
+        color: #A65236;
+        margin-bottom: 2mm;
+        font-family: var(--font-sans);
+      }
+
+      .bp-tl-t {
+        font-size: 13pt;
+        margin-bottom: 1.8mm;
+      }
+
+      .bp-tl-d {
+        font-size: 8.4pt;
+        line-height: 1.62;
+        color: #3D494F;
+        text-align: justify;
+        font-family: var(--font-sans);
+      }
+
+      .bp-pano {
+        width: 100%;
+        height: 62mm;
+        object-fit: cover;
+        display: block;
+        margin-top: auto;
+        border-top: 0.6pt solid #D9CEBA;
+      }
+
+      /* Chapters 2-Page Spreads (p.22-37) */
+      .bp-ch-hero {
+        width: 100%;
+        height: 134mm;
+        object-fit: cover;
+        display: block;
+      }
+
+      .bp-ch-body {
+        padding: 4mm 18mm 14mm;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .bp-ch-thesis {
+        border-left: 2pt solid #A65236;
+        padding: 1.5mm 0 1.5mm 5mm;
+        margin-top: 5mm;
+        font-size: 9.8pt;
+        line-height: 1.78;
+        color: #222D32;
+        text-align: justify;
+      }
+
+      .bp-see-also {
+        border: 0.6pt solid #D9CEBA;
+        padding: 3.5mm 5mm;
+        margin-top: 3mm;
+        margin-bottom: 3mm;
+      }
+
+      .bp-see-row {
+        display: flex;
+        align-items: baseline;
+        gap: 2.5mm;
+        font-size: 8pt;
+        color: #4D595F;
+        margin-bottom: 1.3mm;
+        font-family: var(--font-sans);
+      }
+
+      .bp-see-dots {
+        flex: 1;
+        border-bottom: 0.6pt dotted #C7BCAA;
+        transform: translateY(-1.2pt);
+      }
+
+      /* Atlas (p.38-40) */
+      .bp-atlas-row {
+        display: grid;
+        grid-template-columns: 54mm 1fr;
+        gap: 6mm;
+        padding: 4.5mm 0;
+        border-bottom: 0.6pt solid #E3DAC9;
+      }
+
+      .bp-atlas-img {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        border: 0.6pt solid #D9CEBA;
+      }
+
+      .bp-atlas-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 3mm;
+        margin-bottom: 2mm;
+      }
+
+      .bp-stamp {
+        font-size: 7.4pt;
+        padding: 0.8mm 2.2mm;
+        border: 0.7pt solid #A65236;
+        color: #8E3F26;
+        white-space: nowrap;
+        font-family: var(--font-sans);
+      }
+
+      .bp-stamp.mod {
+        border-color: #7E5D20;
+        color: #7E5D20;
+      }
+
+      .bp-ethic-box {
+        background: #EFE8D9;
+        border-left: 2.4pt solid #3E625B;
+        padding: 4mm 5.5mm;
+        margin-top: auto;
+        margin-bottom: 4mm;
+      }
+
+      /* Q&A 2x2 Grid (p.41-44) */
+      .bp-qa-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5.5mm;
+        flex: 1;
+      }
+
+      .bp-qa-card {
+        border: 0.6pt solid #DDD3C1;
+        background: #FAF7F0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      .bp-qa-img {
+        width: 100%;
+        height: 36mm;
+        object-fit: cover;
+        display: block;
+      }
+
+      .bp-qa-pad {
+        padding: 3.5mm 4.2mm 4mm;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .bp-qa-meta {
+        font-size: 7.3pt;
+        letter-spacing: 0.1em;
+        color: #8A867C;
+        margin-bottom: 1.5mm;
+        font-family: var(--font-sans);
+      }
+
+      .bp-qa-q {
+        font-size: 11.4pt;
+        line-height: 1.32;
+        margin-bottom: 2.2mm;
+      }
+
+      .bp-qa-a {
+        font-size: 7.8pt;
+        line-height: 1.56;
+        color: #3A464C;
+        text-align: justify;
+        font-family: var(--font-sans);
+      }
+
+      /* Colophon Page (p.45) */
+      .bp-col-row {
+        display: grid;
+        grid-template-columns: 10mm 1fr;
+        gap: 3mm;
+        padding: 3.6mm 0;
+        border-bottom: 0.6pt solid #E3DAC9;
+      }
+
+      .bp-col-num {
+        font-size: 11pt;
+        color: #A65236;
+        font-weight: 600;
+      }
+
+      .bp-col-txt {
+        font-size: 8.6pt;
+        line-height: 1.62;
+        color: #2B363B;
+        text-align: justify;
+      }
+
+      .bp-col-sub {
+        font-size: 7.5pt;
+        color: #8A867C;
+        margin-top: 1mm;
+        font-family: var(--font-sans);
       }
     }
   
@@ -3513,8 +3963,8 @@
           year: '2008 年—2026 年',
           era: 'modern',
           eraLabel: '考古新生',
-          title: '累计 7 万㎡联合发掘、国保定级与当代双馆运营演变',
-          desc: '2008 年起，原属方松街道的广富林村启动分批集体征地与动迁安置（2015 年 7 月 15 日析设广富林街道）；上海博物馆联合复旦、南大、上大、山大、人大及宁波考古所开展大规模抢救性发掘，1961—2015 年全周期累计发掘约 7 万㎡（探明总面积约 20 万㎡，核心保护区近 10 万㎡回填种稻保护）。2013 年 3 月国务院核定、5 月公布为第七批国保单位；2018 年 6 月 26 日文化展示馆与朵云书院开园；2020 年 9 月 26 日考古遗址展示馆开馆，同年 11 月获评国家 4A 级景区（尚未列入“国家考古遗址公园”名单）；2021 年 6 月 1 日户外区域免费开放；2026 年 11 月 1 日起古陶艺术馆与木艺展示馆因内部调整闭馆。',
+          title: '累计 7 万㎡联合发掘、国保定级与 2026 年展馆焕新调整',
+          desc: '2008 年起，原属方松街道的广富林村启动分批集体征地与动迁安置（2015 年 7 月 15 日析设广富林街道）；上海博物馆联合复旦、南大、上大、山大、人大及宁波考古所开展大规模抢救性发掘，1961—2015 年全周期累计发掘约 7 万㎡（探明总面积约 20 万㎡，核心保护区近 10 万㎡回填种稻保护）。2013 年 3 月国务院核定、5 月公布为第七批国保单位；2018 年 6 月 26 日文化展示馆与朵云书院试运行；2020 年 9 月 26 日考古遗址展示馆开馆，同年 11 月获评国家 4A 级景区（尚未列入“国家考古遗址公园”名单）；2021 年 6 月 1 日户外区域免费开放；2026 年 1 月水下文化展示馆完成约 3,000 万元数字化焕新升级并新增“富林幻境”XR 体验中心；2026 年 11 月 1 日起古陶艺术馆与木艺展示馆因内部调整全面闭馆。',
           badges: ['考古实证', '文献记载', '当代营造']
         }
       ];
@@ -3691,7 +4141,7 @@
           intro: '2008 年启动保护开发以来，广富林文化遗址形成“近 10 万㎡核心留白农田 + 水下文化展示馆 + 考古遗址展示馆 + 异地迁建及仿古园区”的复合形态。本专题逐一核校此前广为流传的主创建筑师误差与法定称号口径，并从岩土文保科学与建筑史双重视角解析园区争议。',
           points: [
             '<strong>江南高地下水位土遗址的“回填留白”科学</strong>：核心保护区近 10 万㎡（约 150 亩）地面仅见稻田与湿地，并非弃而不掘，而是受长三角饱水软土理化边界制约。若效仿西安兵马俑/半坡敞开露明，将诱发三重不可逆病害：<strong>孔隙水流失致干缩龟裂坍塌、毛细蒸发致可溶盐结晶酥碱粉化、厌氧环境破坏致铁硫氧化与有机质腐朽</strong>。依据 ICOMOS《洛桑宪章》与《中国文物古迹保护准则》，采取“发掘测绘→铺设土工布隔离层→分层回填→地表种植浅根系水稻覆土缓冲”是目前对潮湿土遗址干预最小的国际通行保护方案。',
-            '<strong>“双馆”主创纠偏与精确建筑档案</strong>：① <strong>广富林文化展示馆（水下博物馆，2018.6.26 试运行）</strong>：实由 <strong>CCDI 悉地国际</strong>设计，主创建筑师为<strong>洪斌、杨铭杰</strong>（非邢同和；邢同和在松江代表作为云间会堂）。三组水上大坡顶建筑沿南北中轴呈“三进院落”排布，总建面 <strong>40,073 ㎡</strong>（其中文化展示馆单组约 1.45 万㎡，局部展厅位于水下约 2 米，不宜轻言“深达九米”），并配建独立湖底人防车库 <strong>42,600 ㎡</strong>（约 800 个车位）实现地面无车化。② <strong>广富林考古遗址展示馆（2020.9.26 开馆）</strong>：由<strong>华建集团上海院（SIADR）刘江黎</strong>主创，法方团队研制粗粝陶土外立面；总建面 <strong>12,300 ㎡</strong>、展陈面积 <strong>2,960 ㎡</strong>，设“广富林大考古”正厅与三专题厅，常设展出 <strong>159 组</strong>原真文物（含 3 件楚风东周青铜尊；网传“296 件”系误读展陈面积）及经<strong>机械切割 + 套箱整体搬迁</strong>进入室内的山东大学发掘区 F12 房址。',
+            '<strong>“双馆”主创纠偏与 2026 年焕新档案</strong>：① <strong>广富林文化展示馆（水下博物馆，2018.6.26 试运行，2026.1 完成数字焕新）</strong>：实由 <strong>CCDI 悉地国际</strong>设计，主创建筑师为<strong>洪斌、杨铭杰</strong>（非邢同和；邢同和在松江代表作为云间会堂）。三组水上大坡顶建筑沿南北中轴呈“三进院落”排布，总建面 <strong>40,073 ㎡</strong>（文化展示馆单组约 1.45 万㎡，局部展厅位于水下约 2 米，不宜轻言“深达九米”），并配建独立湖底人防车库 <strong>42,600 ㎡</strong>（约 800 个车位）。<strong>2026 年 1 月</strong>，该馆完成总投资约 3,000 万元的系统数字化升级，引入动态光影场景复原、智能分层叙事与毗邻的“富林幻境”XR 体验中心，并在南门旁新增考古地层剖面造型的“上海之根”夜间灯光雕塑。② <strong>广富林考古遗址展示馆（2020.9.26 开馆）</strong>：由<strong>华建集团上海院（SIADR）刘江黎</strong>主创，法方团队研制粗粝陶土外立面；总建面 <strong>12,300 ㎡</strong>、展陈面积 <strong>2,960 ㎡</strong>，设“广富林大考古”正厅与三专题厅，常设展出 <strong>159 组</strong>原真文物（含 3 件楚风东周青铜尊；网传“296 件”系误读展陈面积）及经<strong>机械切割 + 套箱整体搬迁</strong>进入室内的山东大学发掘区 F12 房址。',
             '<strong>朵云书院主创纠偏与“绞圈房子 vs 徽派风貌”之争</strong>：朵云书院广富林店（2018.6.26 开业）本体为从<strong>安徽黄山歙县</strong>整栋落架编号迁建的 1,600 余㎡“明代高房”，室内改造设计师实为<strong>顾忆（无设建筑 Not a Studio）</strong>（非俞挺 / Wutopia Lab），其以“打通、提亮”手法将两处天井重塑为旱庭院“松石境”与水庭院“水云乡”。围绕园区大面积采用徽派马头墙语汇，建筑学界分歧显著：批评者指出松江本土民居实为<strong>“绞圈房子”</strong>（口字/日字合院、观音兜山墙、砖雕仪门、蚌壳窗，乃近代石库门之源），泛徽派与异地落架迁建冲淡了地域原真性；支持者则肯定其对濒危木构的抢救及公共文化客厅的活化效能。',
             '<strong>法定保护定级、面积分层与 2026 年最新闭馆动态</strong>：广富林遗址为国务院 <strong>2013 年 3 月 5 日核定、5 月 3 日公布</strong>的第七批全国重点文物保护单位（7-0136-1-136），园区于 2020 年 11 月获评<strong>国家 4A 级旅游景区</strong>，<strong>目前尚未列入国家文物局“国家考古遗址公园”名录</strong>。空间口径须分清：考古探明 20 万㎡、核心保护区约 10 万㎡（150 亩）、一期核心景区约 850 亩、宏观拓展规划约 1,600 亩。2021 年 6 月 1 日起户外公共区域免费开放；需注意，因景区内部调整，<strong>古陶艺术馆与木艺展示馆已自 2026 年 11 月 1 日起全面闭馆</strong>，不再对外开放。'
           ],
@@ -3843,8 +4293,8 @@
           stampClass: 'stamp-modern',
           imgKey: '08_modern_underwater_museum',
           badges: ['当代营造'],
-          desc: '<strong>真实属性：</strong>2018 年 6 月 26 日投入试运行。主体实由 <strong>CCDI 悉地国际</strong>设计，主创建筑师为<strong>洪斌、杨铭杰</strong>（非邢同和；邢同和在松江代表作为云间会堂）。三组大坡顶建筑沿南北中轴组成“三进院落”，总建面 <strong>40,073 ㎡</strong>（文化展示馆单组约 1.45 万㎡，局部展厅位于水下约 2 米），沉入二百余亩富林湖中；另设独立湖底人防车库 <strong>42,600 ㎡</strong>（约 800 个车位），实现景区地面无车化。',
-          note: '功能分工：馆内以大型实景模型与多媒体通史叙事面向大众普及上海演变，与专司原真出土文物陈列的考古遗址展示馆形成“双馆分流”。'
+          desc: '<strong>真实属性：</strong>2018 年 6 月 26 日投入试运行，<strong>2026 年 1 月完成约 3,000 万元数字化焕新升级</strong>。主体实由 <strong>CCDI 悉地国际</strong>设计，主创建筑师为<strong>洪斌、杨铭杰</strong>（非邢同和；邢同和在松江代表作为云间会堂）。三组大坡顶建筑沿南北中轴组成“三进院落”，总建面 <strong>40,073 ㎡</strong>（文化展示馆单组约 1.45 万㎡，局部展厅位于水下约 2 米），沉入二百余亩富林湖中；另设独立湖底人防车库 <strong>42,600 ㎡</strong>（约 800 个车位），实现景区地面无车化。',
+          note: '功能分工：2026 年升级后强化了动态光影复原、智能分层交互并增设毗邻的“富林幻境”XR 剧场及南门“上海之根”地层灯光雕塑，面向大众普及通史，与专司原真出土文物陈列的考古遗址展示馆形成“双馆分流”。'
         },
         {
           name: '广富林考古遗址展示馆（三个巨型陶罐）',
@@ -4028,7 +4478,7 @@
           num: '12',
           imgKey: '08_modern_underwater_museum',
           question: '谁设计了水下博物馆？为何核心保护区地面只留一片稻田不敞开展示？',
-          answer: '<strong>水下文化展示馆由 CCDI 悉地国际（洪斌、杨铭杰）设计，并非邢同和</strong>，三组水上建筑总建面 40,073 ㎡（另配湖底人防车库 42,600 ㎡）。核心保护区近 10 万㎡维持农田，是江南高地下水位饱水土遗址的科学刚性约束：若像西安干旱黄土遗址那样敞开露明，孔隙水散失、毛细盐析与富氧环境会迅速引发<strong>干缩龟裂、盐析酥碱粉化与有机质氧化腐朽</strong>。依据 ICOMOS《洛桑宪章》与《中国文物古迹保护准则》，“测绘→土工布隔离→分层回填→地表种植浅根系水稻”是目前干预最小的恒湿封存方案。',
+          answer: '<strong>水下文化展示馆由 CCDI 悉地国际（洪斌、杨铭杰）设计，并非邢同和</strong>，三组水上建筑总建面 40,073 ㎡（另配湖底人防车库 42,600 ㎡，2026 年 1 月刚完成约 3,000 万元数字化焕新升级）。核心保护区近 10 万㎡维持农田，是江南高地下水位饱水土遗址的科学刚性约束：若像西安干旱黄土遗址那样敞开露明，孔隙水散失、毛细盐析与富氧环境会迅速引发<strong>干缩龟裂、盐析酥碱粉化与有机质氧化腐朽</strong>。依据 ICOMOS《洛桑宪章》与《中国文物古迹保护准则》，“测绘→土工布隔离→分层回填→地表种植浅根系水稻”是目前干预最小的恒湿封存方案。',
           tag: '当代营造 · 湿土遗址保护科学'
         },
         {
@@ -4186,7 +4636,7 @@
       }
 
       /* --------------------------------------------------------------------
-         Full Print / PDF Book Builder (Triggered on Print or Export Button)
+         Full 45-Page Rice-Paper Art Book Print Engine (Replicating PDF Style)
          -------------------------------------------------------------------- */
       let printBookBuilt = false;
       function buildPrintBook() {
@@ -4198,125 +4648,463 @@
           document.body.appendChild(container);
         }
 
-        const strataHtml = STRATA_DATA.map(s => `
-          <div class="pb-card">
-            <div class="pb-card-head">
-              <div class="pb-card-title">${s.layerCode} · ${s.name}</div>
-              <div class="pb-card-meta">${s.shortEra}</div>
+        const badgeCls = b => ({
+          '考古实证': 'bp-b-arch',
+          '地质实证': 'bp-b-geo',
+          '文献记载': 'bp-b-doc',
+          '学界假说': 'bp-b-hypo',
+          '民间传说': 'bp-b-legend',
+          '当代营造': 'bp-b-modern'
+        }[b] || '');
+
+        const mkBadges = arr => `<div class="bp-badges">${arr.map(b => `<span class="bp-b ${badgeCls(b)}">${b}</span>`).join('')}</div>`;
+        const mkRunning = sec => `<div class="bp-running"><span>广富林的前世今生</span><span class="bp-running-sec">${sec}</span></div>`;
+        const plxSrc = id => { const el = document.getElementById(id); return el ? el.src : ''; };
+        const plxStack = n => {
+          const s = plxSrc('plx-s' + n + '-scene');
+          const m = plxSrc('plx-s' + n + '-mid');
+          const r = plxSrc('plx-s' + n + '-near');
+          return (s ? `<img src="${s}" alt="" />` : '') + (m ? `<img src="${m}" alt="" />` : '') + (r ? `<img src="${r}" alt="" />` : '');
+        };
+
+        // Strata bottom-to-top (LAYER 01 -> LAYER 07) for pages 10-16
+        const strataBottomUp = [...STRATA_DATA].reverse();
+        const barColorMap = {
+          'layer-tang': 'c-tang', 'layer-han': 'c-han', 'layer-zhou': 'c-zhou',
+          'layer-maqiao': 'c-maqiao', 'layer-gfl': 'c-gfl', 'layer-flood': 'c-flood', 'layer-liangzhu': 'c-liangzhu'
+        };
+
+        // 5 Prologue Storyboard pages (p.4-8)
+        const beatNums = ['第 一 幕', '第 二 幕', '第 三 幕', '第 四 幕', '第 五 幕'];
+        const storyPages = [1, 2, 3, 4, 5].map((n, idx) => {
+          const beatEl = document.getElementById('plx-beat-' + n);
+          const h2 = beatEl ? beatEl.querySelector('h2').innerHTML : '';
+          const p = beatEl ? beatEl.querySelector('p').textContent.replace(/继续向下，进入完整互动数字展厅。/, '') : '';
+          return `
+            <section class="bp-page bp-bleed">
+              <div class="bp-story-art">${plxStack(n)}</div>
+              <div class="bp-story-copy">
+                <div class="bp-kicker">序 幕 · ${beatNums[idx]}</div>
+                <h2 class="bp-calli bp-story-title">${h2}</h2>
+                <p class="bp-story-p">${p}</p>
+              </div>
+              <div class="bp-pagenum">${4 + idx}</div>
+            </section>
+          `;
+        }).join('');
+
+        // Strata Overview (p.9) + 7 Single-Layer Pages (p.10-16)
+        const strataOverviewPage = `
+          <section class="bp-page">
+            ${mkRunning('地下史书')}
+            <div class="bp-kicker">壹 · 地 下 史 书</div>
+            <h2 class="bp-calli" style="font-size:24pt;margin-bottom:3.5mm;">地下史书 · 七层文化地层剖面仪</h2>
+            <p style="font-size:9pt;color:#465359;margin-bottom:5.5mm;text-align:justify;font-family:var(--font-sans);">田野考古依据地层上下叠压关系确立相对年代。以下从距今五千余年前的崧泽晚期与良渚底层讲起，由深及浅、由远及近，逐层核校各层真实出土遗物、发掘简报口径与展陈方案。</p>
+            <div style="display:flex;justify-content:space-between;font-size:7.6pt;color:#8A867C;margin-bottom:2.5mm;font-family:var(--font-sans);">
+              <span>↑ 现代地表 · 时代晚近</span><span>DEPTH PROFILE</span>
             </div>
-            <div style="font-size:8.6pt;color:#556268;margin-bottom:2mm;">土质特征：${s.soil} ｜ 年代坐标：${s.eraFull}</div>
-            <div class="pb-img-row">
-              <img src="${IMG[s.imgKey]}" alt="${s.imgCaption}" />
+            ${STRATA_DATA.map((layer, idx) => {
+              const pg = 16 - idx;
+              const shortCode = layer.layerCode.split('·')[1] ? layer.layerCode.split('·')[1].trim() : layer.layerCode;
+              return `
+                <div class="bp-strata-bar ${barColorMap[layer.cssClass] || ''}">
+                  <div class="bp-strata-bar-left">
+                    <span style="font-size:8pt;color:#5C686E;width:18mm;font-family:var(--font-sans);">${shortCode}</span>
+                    <span class="bp-calli" style="font-size:15pt;">${layer.name}</span>
+                    <span style="font-size:8pt;color:#687378;font-family:var(--font-sans);">${layer.soil}</span>
+                  </div>
+                  <div class="bp-strata-bar-right">
+                    <div style="font-weight:600;color:#1E272C;">${layer.shortEra}</div>
+                    <div style="font-size:7.6pt;color:#7D7A72;">第 ${pg} 页</div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+            <div style="display:flex;justify-content:space-between;font-size:7.6pt;color:#8A867C;margin-top:2.5mm;font-family:var(--font-sans);">
+              <span>↓ 生土层 / 时代古老</span><span>5500 B.P. — 1912 A.D.</span>
+            </div>
+            <div class="bp-pagenum">9</div>
+          </section>
+        `;
+
+        const strataDetailPages = strataBottomUp.map((layer, idx) => `
+          <section class="bp-page">
+            ${mkRunning('地下史书')}
+            <div class="bp-s-top">
               <div>
-                <p style="font-size:9.4pt;text-align:justify;margin-bottom:2mm;">${s.meaning}</p>
-                <ul class="pb-list">${s.artifacts.map(a => `<li>${a}</li>`).join('')}</ul>
+                <img class="bp-s-img" src="${IMG[layer.imgKey]}" alt="${layer.imgCaption}" />
+                <div class="bp-cap">${layer.imgCaption}</div>
+              </div>
+              <div>
+                <div class="bp-kicker">${layer.layerCode}</div>
+                <h2 class="bp-calli" style="font-size:21pt;margin-bottom:2mm;">${layer.name}</h2>
+                <div style="font-size:10.5pt;color:#A65236;margin-bottom:2mm;font-weight:600;">${layer.shortEra}</div>
+                <div style="font-size:8.4pt;color:#5C686E;margin-bottom:2.5mm;font-family:var(--font-sans);">土质 · ${layer.soil}</div>
+                ${mkBadges(layer.badges)}
+                <div style="font-size:8.2pt;color:#556268;line-height:1.55;margin-top:2mm;font-family:var(--font-sans);">${layer.eraFull}</div>
               </div>
             </div>
-            <div class="pb-box"><strong>展陈执行方案：</strong>${s.curatorial}</div>
-          </div>
-        `).join('');
-
-        const timelineHtml = TIMELINE_DATA.map(t => `
-          <div class="pb-timeline-item">
-            <div class="pb-card-head" style="margin-bottom:1mm;">
-              <div class="pb-card-title" style="font-size:11pt;">${t.title}</div>
-              <div class="pb-card-meta">${t.year} · ${t.eraLabel}</div>
-            </div>
-            <p style="font-size:9.4pt;text-align:justify;color:#334046;">${t.desc}</p>
-          </div>
-        `).join('');
-
-        const chaptersHtml = CHAPTERS_DATA.map(ch => `
-          <div class="pb-chapter">
-            <div class="pb-card-head">
-              <div class="pb-card-title" style="font-size:14pt;">专题 ${ch.num} · ${ch.title}</div>
-              <div class="pb-card-meta">${ch.badges.join(' / ')}</div>
-            </div>
-            <div style="font-size:9.2pt;color:#3E625B;margin-bottom:2mm;">${ch.subtitle}</div>
-            <img class="pb-chapter-img" src="${IMG[ch.imgKey]}" alt="${ch.caption}" />
-            <p style="font-size:9.8pt;text-align:justify;margin-bottom:2.5mm;">${ch.intro}</p>
-            <ul class="pb-list">${ch.points.map(p => `<li>${p}</li>`).join('')}</ul>
-            <div class="pb-box"><strong>展陈执行方案：</strong>${ch.curatorial}</div>
-            <div class="pb-box pb-box-thesis"><strong>核心考证提要：</strong>${ch.quote}</div>
-          </div>
-        `).join('');
-
-        const atlasHtml = ATLAS_DATA.map(a => `
-          <div class="pb-card">
-            <div class="pb-card-head">
-              <div class="pb-card-title">${a.name}</div>
-              <div class="pb-card-meta">${a.stamp}</div>
-            </div>
-            <div class="pb-img-row">
-              <img src="${IMG[a.imgKey]}" alt="${a.name}" />
+            <div class="bp-s-mid">
               <div>
-                <p style="font-size:9.4pt;text-align:justify;margin-bottom:2mm;">${a.desc}</p>
-                <div class="pb-box">${a.note}</div>
+                <div class="bp-subhead">主要遗迹与出土物</div>
+                <ul class="bp-sq-list">${layer.artifacts.map(a => `<li>${a}</li>`).join('')}</ul>
+              </div>
+              <div>
+                <div class="bp-subhead">考古与史学解读</div>
+                <p style="font-size:8.7pt;line-height:1.68;color:#334046;text-align:justify;font-family:var(--font-sans);">${layer.meaning}</p>
               </div>
             </div>
-          </div>
+            <div class="bp-box">
+              <div class="bp-box-label">展陈执行方案</div>
+              <p>${layer.curatorial}</p>
+            </div>
+            <div class="bp-pagenum">${10 + idx}</div>
+          </section>
         `).join('');
 
-        const qaHtml = PITCH_CARDS.map(q => `
-          <div class="pb-card">
-            <div class="pb-card-head">
-              <div class="pb-card-title">问答 ${q.num} · ${q.question}</div>
-              <div class="pb-card-meta">${q.tag}</div>
+        // Timeline 5 Pages (p.17-21) covering all 18 nodes
+        const renderTlRow = t => `
+          <div class="bp-tl-row">
+            <div>
+              <div class="bp-tl-yr">${t.year}</div>
+              <div class="bp-tl-era">${t.eraLabel}</div>
+              ${mkBadges(t.badges)}
             </div>
-            <div class="pb-img-row">
-              <img src="${IMG[q.imgKey]}" alt="${q.question}" />
-              <p style="font-size:9.5pt;text-align:justify;">${q.answer}</p>
+            <div>
+              <h3 class="bp-calli bp-tl-t">${t.title}</h3>
+              <p class="bp-tl-d">${t.desc}</p>
             </div>
           </div>
+        `;
+
+        const tlPages = `
+          <section class="bp-page">
+            ${mkRunning('万年时空')}
+            <div class="bp-kicker">贰 · 万 年 时 空</div>
+            <h2 class="bp-calli" style="font-size:24pt;margin-bottom:3mm;">万年时空</h2>
+            <p style="font-size:8.8pt;color:#465359;margin-bottom:3mm;font-family:var(--font-sans);">按地质构造、史前考古、水系工程、政区沿革与当代发掘五条线索，依时间顺序梳理十八处经文献或考古实证确认的关键节点。</p>
+            ${TIMELINE_DATA.slice(0, 2).map(renderTlRow).join('')}
+            <img class="bp-pano" src="${IMG['ns_volcano_peaks']}" alt="松江九峰：中生代火山岩残丘与冈身古地理意象" />
+            <div class="bp-cap">松江九峰：中生代磨石山群火山岩残丘与古冈身地貌意象</div>
+            <div class="bp-pagenum">17</div>
+          </section>
+          <section class="bp-page">
+            ${mkRunning('万年时空')}
+            ${TIMELINE_DATA.slice(2, 6).map(renderTlRow).join('')}
+            <div class="bp-pagenum">18</div>
+          </section>
+          <section class="bp-page">
+            ${mkRunning('万年时空')}
+            ${TIMELINE_DATA.slice(6, 10).map(renderTlRow).join('')}
+            <div class="bp-pagenum">19</div>
+          </section>
+          <section class="bp-page">
+            ${mkRunning('万年时空')}
+            ${TIMELINE_DATA.slice(10, 14).map(renderTlRow).join('')}
+            <div class="bp-pagenum">20</div>
+          </section>
+          <section class="bp-page">
+            ${mkRunning('万年时空')}
+            ${TIMELINE_DATA.slice(14, 18).map(renderTlRow).join('')}
+            <img class="bp-pano" style="height:40mm;" src="${IMG['ns_1958_shijiabang']}" alt="1958 年秋施家浜开河翻出史前陶片" />
+            <div class="bp-cap">1958 年秋，施家浜至辰山塘开河翻出史前陶片与磨光石斧</div>
+            <div class="bp-pagenum">21</div>
+          </section>
+        `;
+
+        // 8 Chapters = 16 Pages (p.22-37), exact 2-page spread per chapter with accurate cross-refs
+        const seeAlsoMap = [
+          [
+            ['时间轴 · 晚侏罗世至早白垩世火山喷发，形成松江九峰基岩', 17],
+            ['时间轴 · 古海岸线“冈身”分期堆积，广富林脱海成陆', 17],
+            ['时间轴 · 杨维桢《干山志》首载“皇甫林”与明永乐“黄浦夺淞”', 20],
+            ['地层 · 4.2 ka 气候波动与水文淤积层', 11],
+            ['实证问答 01 / 02 / 08 · 冈身顺序、九峰高程基准与黄浦夺淞水力学', 41]
+          ],
+          [
+            ['地层 · 良渚文化层（T0639 探方 5000 年水稻植硅体）', 10],
+            ['地层 · 东周文化层（极少数东周遗迹偶见炭化粟、黍）', 14],
+            ['实证问答 03 · 广富林泥土里的北方“小米”究竟属于哪个时代？', 41],
+            ['实证问答 04 · 广富林先民为什么比良渚古城吃更多鹿肉？', 41]
+          ],
+          [
+            ['回到地下史书 · 七层文化地层剖面仪', 9],
+            ['时间轴 · 钱山漾文化过渡遗存（4400—4200 BP）', 18],
+            ['时间轴 · 施家浜开河发现遗址，黄宣佩首次 73㎡ 试掘', 21],
+            ['真迹辨析 · 核心考古遗址保护区 & F12 房址及 159 组文物', 38],
+            ['实证问答 06 / 07 · 7 万㎡发掘口径与钱山漾—广富林谱系', 42]
+          ],
+          [
+            ['时间轴 · 黄淮王油坊先民南下，广富林文化定型与极简墓葬转型', 18],
+            ['地层 · 广富林文化层（侧装三角足陶鼎与 F12 房址）', 12],
+            ['实证问答 13 · 考古遗址展示馆如何把 F12 泥墙房“搬”进室内？', 44],
+            ['实证问答 14 · 从福泉山玉琮到广富林浅坑极简墓的社会转型', 44]
+          ],
+          [
+            ['时间轴 · 东周青铜棘刺纹尊、汉代未央宫同制企口地砖与逾 600 口古井', 19],
+            ['时间轴 · 赵居贞奏割三县置华亭县 & 两宋市舶务移治青龙镇', 19],
+            ['时间轴 · 《正德松江府志》首载“广富林市”与“富林二曹”', 20],
+            ['地层 · 两汉时期文化层 / 唐宋元明清层', 15],
+            ['实证问答 15 · 为何正德府志称“广富林市”而不称“镇”？', 44]
+          ],
+          [
+            ['时间轴 · 陆逊封华亭侯，西晋“二陆”与《平复帖》考辨', 19],
+            ['时间轴 · 陈子龙创几社、编刻《农政全书》及殉国归葬广富林', 21],
+            ['真迹辨析 · 陈子龙墓园（广富林陈氏祖茔）', 38],
+            ['实证问答 10 / 16 · 《平复帖》书写时空与曹时中、沈周《神交集》', 43]
+          ],
+          [
+            ['时间轴 · 杨维桢《干山志》首载“皇甫林”', 20],
+            ['真迹辨析 · 知也禅寺（2013 新建）/ 三元宫 / 骨针广场雕塑', 39],
+            ['实证问答 09 · “皇甫林”最早见于哪部文献？知也禅寺是唐代古寺吗？', 43]
+          ],
+          [
+            ['时间轴 · 累计 7 万㎡联合发掘、国保定级与 2026 年展馆焕新调整', 21],
+            ['真迹辨析 · 朵云书院 / 文化展示馆 / 考古遗址展示馆 / 集贤坊', 39],
+            ['建筑史评议 · 松江“绞圈房子”与徽派风貌之争', 40],
+            ['实证问答 11 / 12 · 朵云书院主创、水下馆主创与湿土遗址回填科学', 43]
+          ]
+        ];
+
+        const chapterPages = CHAPTERS_DATA.map((ch, idx) => {
+          const p1 = 22 + idx * 2;
+          const p2 = p1 + 1;
+          const introBanner = idx === 0
+            ? `<p style="font-size:8.4pt;color:#556268;margin-bottom:3mm;font-family:var(--font-sans);">本单元汇集《广富林的前世今生》八大文史专题考证，涵盖地质、生态、考古、移民、市镇、人物、民俗与大遗址保护。</p>`
+            : '';
+          const ch2Botanical = idx === 1
+            ? `<img src="${IMG['detail_01_rice_millet']}" alt="稻穗与浮选谷粒微距意象" style="width:100%;height:34mm;object-fit:cover;border:0.6pt solid #D9CEBA;margin-top:2.5mm;display:block;" /><div class="bp-cap">稻穗与水洗浮选炭化谷粒示意（炭化粟、黍仅偶见于东周遗迹）</div>`
+            : '';
+          const seeBlock = `
+            <div class="bp-see-also">
+              <div class="bp-box-label" style="color:#A65236;">延伸阅读</div>
+              ${seeAlsoMap[idx].map(([label, pg]) => `
+                <div class="bp-see-row"><span>${label}</span><span class="bp-see-dots"></span><span>${pg}</span></div>
+              `).join('')}
+            </div>
+          `;
+          return `
+            <section class="bp-page bp-bleed">
+              <img class="bp-ch-hero" src="${IMG[ch.imgKey]}" alt="${ch.caption}" />
+              <div class="bp-ch-body">
+                <div class="bp-cap" style="margin-top:0;margin-bottom:4mm;">${ch.caption}</div>
+                ${introBanner}
+                <div class="bp-kicker">叁 · 八 大 专 题 ｜ 专 题 ${ch.num} · ${ch.shortName.slice(3)}</div>
+                <h2 class="bp-calli" style="font-size:21pt;margin-bottom:1.8mm;">${ch.title}</h2>
+                <div style="font-size:9.5pt;color:#556268;margin-bottom:2mm;">${ch.subtitle}</div>
+                ${mkBadges(ch.badges)}
+                <p style="font-size:9.2pt;line-height:1.75;color:#334046;margin-top:2.5mm;text-align:justify;font-family:var(--font-sans);">${ch.intro}</p>
+                <div class="bp-ch-thesis">${ch.quote}</div>
+              </div>
+              <div class="bp-pagenum">${p1}</div>
+            </section>
+            <section class="bp-page">
+              ${mkRunning('八大专题')}
+              <div class="bp-kicker">专 题 ${ch.num} · ${ch.shortName.slice(3)}</div>
+              <div class="bp-subhead" style="font-size:11pt;margin-bottom:3.5mm;">四则史实</div>
+              <ul class="bp-sq-list">${ch.points.map(pt => `<li style="font-size:8.35pt;line-height:1.58;margin-bottom:2.4mm;">${pt}</li>`).join('')}</ul>
+              <div class="bp-box" style="margin-top:3mm;margin-bottom:2mm;">
+                <div class="bp-box-label">展陈执行方案</div>
+                <p>${ch.curatorial}</p>
+              </div>
+              ${ch2Botanical}
+              ${idx === 1 ? '' : seeBlock}
+              <div class="bp-pagenum">${p2}</div>
+            </section>
+          `;
+        }).join('');
+
+        // Authenticity Atlas 3 Pages (p.38-40)
+        const renderAtlasRow = item => `
+          <div class="bp-atlas-row">
+            <img class="bp-atlas-img" src="${IMG[item.imgKey]}" alt="${item.name}" />
+            <div>
+              <div class="bp-atlas-head">
+                <h3 class="bp-calli" style="font-size:13.5pt;">${item.name}</h3>
+                <span class="bp-stamp ${item.category === 'modern' ? 'mod' : ''}">${item.stamp}</span>
+              </div>
+              <p style="font-size:8.15pt;line-height:1.58;color:#334046;text-align:justify;margin-bottom:1.5mm;font-family:var(--font-sans);">${item.desc}</p>
+              <p style="font-size:7.65pt;line-height:1.52;color:#667076;text-align:justify;font-family:var(--font-sans);">${item.note}</p>
+            </div>
+          </div>
+        `;
+
+        const atlasPages = `
+          <section class="bp-page">
+            ${mkRunning('真迹辨析')}
+            <div class="bp-kicker">肆 · 真 迹 辨 析</div>
+            <h2 class="bp-calli" style="font-size:23pt;margin-bottom:2.5mm;">真迹与当代重塑</h2>
+            <p style="font-size:8.6pt;color:#465359;margin-bottom:4mm;font-family:var(--font-sans);">大型遗址景区往往混杂地下原真遗址、历史墓园、异地迁建古宅与当代仿古新建。本图谱按实际产权与建造年代对园区十处核心地标逐一归类，标明真实建筑来历与设计团队。</p>
+            <div class="bp-subhead" style="color:#2B524A;margin-bottom:1mm;">地下真迹与原址历史 · 四处</div>
+            ${ATLAS_DATA.slice(0, 3).map(renderAtlasRow).join('')}
+            <div class="bp-pagenum">38</div>
+          </section>
+          <section class="bp-page">
+            ${mkRunning('真迹辨析')}
+            ${renderAtlasRow(ATLAS_DATA[3])}
+            <div class="bp-subhead" style="color:#8E3F26;margin-top:4mm;margin-bottom:1mm;">当代复建与异地迁建 · 六处</div>
+            ${ATLAS_DATA.slice(4, 7).map(renderAtlasRow).join('')}
+            <div class="bp-pagenum">39</div>
+          </section>
+          <section class="bp-page">
+            ${mkRunning('真迹辨析')}
+            ${ATLAS_DATA.slice(7, 10).map(renderAtlasRow).join('')}
+            <div class="bp-ethic-box">
+              <div class="bp-box-label" style="color:#2B524A;">建筑史评议 · 松江“绞圈房子”与徽派风貌之争</div>
+              <p style="font-size:8.2pt;line-height:1.62;color:#334046;text-align:justify;font-family:var(--font-sans);">松江及上海郊区传统民居以“绞圈房子”为主流（首见 1883 年《松江方言教程》），呈口字或日字合院布局，采用圆弧起翘的观音兜山墙、砖雕仪门、天井与蚌壳窗，亦是近代里弄石库门的本土源头之一。广富林遗址公园则大面积采用了皖南徽派马头墙语汇，并从安徽歙县迁建了“明代高房”。对此学界意见分歧明显：批评者指出泛徽派仿古与异地落架迁建冲淡了松江本土民居辨识度；支持者则肯定其对濒危古木构的抢救及公共文化客厅价值。展陈解说如实标出建筑原址、迁建年份与风格归属，即可避免游览误读。</p>
+            </div>
+            <div class="bp-pagenum">40</div>
+          </section>
+        `;
+
+        // 16 Q&As = 4 Pages (p.41-44), 2x2 grid per page
+        const renderQaCard = q => `
+          <div class="bp-qa-card">
+            <img class="bp-qa-img" src="${IMG[q.imgKey]}" alt="${q.question}" />
+            <div class="bp-qa-pad">
+              <div class="bp-qa-meta">${q.num} · ${q.tag}</div>
+              <h3 class="bp-calli bp-qa-q">${q.question}</h3>
+              <p class="bp-qa-a">${q.answer}</p>
+            </div>
+          </div>
+        `;
+
+        const qaPages = [0, 4, 8, 12].map((start, idx) => `
+          <section class="bp-page">
+            ${mkRunning('文史实证十六问')}
+            ${idx === 0 ? `
+              <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:6mm;align-items:end;margin-bottom:4.5mm;">
+                <div>
+                  <div class="bp-kicker">伍 · 文 史 实 证</div>
+                  <h2 class="bp-calli" style="font-size:22pt;">广富林文史实证十六问</h2>
+                </div>
+                <p style="font-size:8.2pt;color:#465359;line-height:1.58;font-family:var(--font-sans);">综合地质钻探、动植物浮选、考古简报、明清方志与大遗址保护工程记录，整理十六个常见误区与专业考证问答。</p>
+              </div>
+            ` : ''}
+            <div class="bp-qa-grid">
+              ${PITCH_CARDS.slice(start, start + 4).map(renderQaCard).join('')}
+            </div>
+            <div class="bp-pagenum">${41 + idx}</div>
+          </section>
         `).join('');
+
+        // Final Page (p.45): Core Thesis Synthesis & Colophon
+        const colophonPage = `
+          <section class="bp-page">
+            ${mkRunning('核心考证提要')}
+            <div class="bp-kicker">后 记</div>
+            <h2 class="bp-calli" style="font-size:23pt;margin-bottom:4mm;">核心考证提要</h2>
+            ${CHAPTERS_DATA.map(ch => `
+              <div class="bp-col-row">
+                <div class="bp-col-num">${ch.num}</div>
+                <div>
+                  <div class="bp-col-txt">${ch.quote}</div>
+                  <div class="bp-col-sub">专题 ${ch.num} · ${ch.shortName.slice(3)} ｜ ${ch.title}</div>
+                </div>
+              </div>
+            `).join('')}
+            <div style="margin-top:auto;padding-top:4mm;display:flex;justify-content:space-between;font-size:7.8pt;color:#7D7A72;font-family:var(--font-sans);">
+              <span>松江人文历史系列课题组 · 二〇二六年十二月修订</span>
+              <span>遗址官网：www.gflpark.com ｜ 上博馆藏：www.shanghaimuseum.cn</span>
+            </div>
+            <div class="bp-pagenum">45</div>
+          </section>
+        `;
 
         container.innerHTML = `
-          <div class="pb-cover">
-            <div class="pb-kicker">松江人文历史系列 · 学术考证修订版图文读本</div>
-            <div class="pb-cover-title">广富林的前世今生</div>
-            <div class="pb-cover-sub">先有松江府，后有上海滩；先有广富林，后有松江史</div>
-            <img class="pb-cover-img" src="${IMG['08_modern_underwater_museum']}" alt="广富林文化展示馆" />
-            <p class="pb-cover-lead">上海西部的人类定居史，与松江九峰的地质构造和太湖东缘的水文演变直接相关。约 1.5 亿至 1.3 亿年前火山喷发形成的九峰残丘，与 6500 至 4000 年前海浪推积的古海岸沙堤“冈身”，在东海西侧围出一片淡水沼泽平原。自五千余年前崧泽晚期与良渚阶段先民营建高台聚落，经钱山漾过渡期与距今约 4100—3900 年黄淮王油坊先民南迁形成“广富林文化”，再到东周吴越、两汉官署建筑、两宋市井与明清“广富林市”，地下文化层上下叠压，构成了上海地区年代跨度最完整的田野考古实证。</p>
-            <div class="pb-stats">
-              <div class="pb-stat"><div class="pb-stat-num">5000 年+</div><div class="pb-stat-lbl">跨时期文化堆积</div><div class="pb-stat-note">涵盖崧泽晚期/良渚、钱山漾/广富林、马桥、东周两汉至明清</div></div>
-              <div class="pb-stat"><div class="pb-stat-num">4100—3900 年</div><div class="pb-stat-lbl">广富林文化测年</div><div class="pb-stat-note">黄淮王油坊先民南迁松江，南北融合与世俗聚落转型</div></div>
-              <div class="pb-stat"><div class="pb-stat-num">7 万 / 10 万㎡</div><div class="pb-stat-lbl">累计发掘与留白</div><div class="pb-stat-note">探明总面积约 20 万㎡，核心保护区近 10 万㎡回填种稻</div></div>
-              <div class="pb-stat"><div class="pb-stat-num">600+ 口</div><div class="pb-stat-lbl">历代古水井群</div><div class="pb-stat-note">2009—2012 年仅三年即清理逾 600 口，贯穿周汉唐宋</div></div>
+          <!-- Page 1: Full-Bleed Art Book Cover -->
+          <section class="bp-page bp-bleed">
+            <div class="bp-cover-art">
+              ${plxStack(1)}
+              <div class="bp-cover-overlay">
+                <div class="bp-cover-kicker">松江人文历史系列 · 图文读本</div>
+                <div class="bp-cover-title">广富林的前世今生</div>
+              </div>
             </div>
-          </div>
+            <div class="bp-cover-foot">
+              <div class="bp-cover-sub">先有松江府，后有上海滩；先有广富林，后有松江史</div>
+              <div class="bp-cover-colophon">
+                <span>松江人文历史系列课题组</span>
+                <span>二〇二六年十二月（学术考证修订版）</span>
+              </div>
+            </div>
+          </section>
 
-          <div class="pb-part-head">
-            <div class="pb-part-kicker">PART 01 · ARCHAEOLOGICAL STRATIGRAPHY</div>
-            <div class="pb-part-title">一、地下史书：七层文化堆积实证</div>
-          </div>
-          ${strataHtml}
+          <!-- Page 2: Table of Contents -->
+          <section class="bp-page">
+            <div class="bp-toc-title">目 录</div>
+            <div class="bp-toc-row major"><span class="bp-toc-lbl">序厅</span><span class="bp-toc-dots"></span><span class="bp-toc-pg">3</span></div>
+            <div class="bp-toc-row major"><span class="bp-toc-lbl">序幕</span><span class="bp-toc-dots"></span><span class="bp-toc-pg">4</span></div>
+            <div class="bp-toc-row major"><span class="bp-toc-lbl">地下史书</span><span class="bp-toc-dots"></span><span class="bp-toc-pg">9</span></div>
+            ${strataBottomUp.map((s, i) => `<div class="bp-toc-row sub"><span>${s.name}</span><span class="bp-toc-dots"></span><span class="bp-toc-pg">${10 + i}</span></div>`).join('')}
+            <div class="bp-toc-row major"><span class="bp-toc-lbl">万年时空（十八处关键节点）</span><span class="bp-toc-dots"></span><span class="bp-toc-pg">17</span></div>
+            <div class="bp-toc-row major"><span class="bp-toc-lbl">八大专题</span><span class="bp-toc-dots"></span><span class="bp-toc-pg">22</span></div>
+            ${CHAPTERS_DATA.map((ch, i) => `<div class="bp-toc-row sub"><span>${ch.num} &nbsp; ${ch.title}</span><span class="bp-toc-dots"></span><span class="bp-toc-pg">${22 + i * 2}</span></div>`).join('')}
+            <div class="bp-toc-row major"><span class="bp-toc-lbl">真迹辨析</span><span class="bp-toc-dots"></span><span class="bp-toc-pg">38</span></div>
+            <div class="bp-toc-row major"><span class="bp-toc-lbl">文史实证十六问</span><span class="bp-toc-dots"></span><span class="bp-toc-pg">41</span></div>
+            <div class="bp-toc-row major"><span class="bp-toc-lbl">核心考证提要</span><span class="bp-toc-dots"></span><span class="bp-toc-pg">45</span></div>
+            <div class="bp-pagenum">2</div>
+          </section>
 
-          <div class="pb-part-head">
-            <div class="pb-part-kicker">PART 02 · CHRONOLOGICAL ATLAS</div>
-            <div class="pb-part-title">二、万年时空：十八处关键历史节点</div>
-          </div>
-          ${timelineHtml}
+          <!-- Page 3: Prologue Hall -->
+          <section class="bp-page">
+            ${mkRunning('序厅')}
+            <div class="bp-kicker">序 厅</div>
+            <div class="bp-seal-row">
+              <div>
+                <h1 class="bp-calli" style="font-size:32pt;letter-spacing:0.12em;margin-bottom:3mm;">广富林的前世今生</h1>
+                <div style="font-size:11pt;color:#556268;letter-spacing:0.06em;margin-bottom:5mm;">先有松江府，后有上海滩；先有广富林，后有松江史</div>
+              </div>
+              <div class="bp-seal">上 海<br>之 根</div>
+            </div>
+            <p style="font-size:9.8pt;line-height:1.85;color:#2F3B40;text-align:justify;">上海西部的人类定居史，与松江九峰的地质构造和太湖东缘的水文演变直接相关。约 1.5 亿至 1.3 亿年前火山喷发形成的九峰残丘，与 6500 至 4000 年前海浪推积的古海岸沙堤“冈身”，在东海西侧围出一片淡水沼泽平原。自距今五千余年前崧泽晚期与良渚阶段先民营建高台聚落，经钱山漾过渡期与距今约 4100—3900 年黄淮王油坊先民南迁形成“广富林文化”，再到东周吴越、两汉官署建筑、两宋市井与明清“广富林市”，地下文化层上下叠压，构成了上海地区年代跨度最完整的田野考古实证。</p>
 
-          <div class="pb-part-head">
-            <div class="pb-part-kicker">PART 03 · 8-CHAPTER MONOGRAPH</div>
-            <div class="pb-part-title">三、八大专题深度考证</div>
-          </div>
-          ${chaptersHtml}
+            <div class="bp-stats-row">
+              <div class="bp-stat-col">
+                <div class="bp-stat-big">5000 <small>年+</small></div>
+                <div class="bp-stat-h">跨时期叠压文化堆积</div>
+                <div class="bp-stat-p">涵盖崧泽晚期/良渚、钱山漾/广富林、马桥、东周、两汉至唐宋明清多个阶段</div>
+              </div>
+              <div class="bp-stat-col">
+                <div class="bp-stat-big">4000 <small>年前</small></div>
+                <div class="bp-stat-h">史前黄淮移民南迁节点</div>
+                <div class="bp-stat-p">距今约 4100—3900 年，豫东鲁西南王油坊先民南下松江，陶器留北风而食粮转向稻作</div>
+              </div>
+              <div class="bp-stat-col">
+                <div class="bp-stat-big">7 <small>万㎡ 发掘</small><br>10 <small>万㎡ 留白</small></div>
+                <div class="bp-stat-h">全周期发掘与核心留白</div>
+                <div class="bp-stat-p">探明总面积约 20 万㎡，1961—2015 年累计发掘约 7 万㎡，核心区近 10 万㎡回填种稻</div>
+              </div>
+              <div class="bp-stat-col">
+                <div class="bp-stat-big">600 <small>+ 口</small></div>
+                <div class="bp-stat-h">跨越两千年的历代古井</div>
+                <div class="bp-stat-p">2009—2012 年仅三个年度即清理逾 600 口，含木构井、陶圈井与八边形青砖井</div>
+              </div>
+            </div>
 
-          <div class="pb-part-head">
-            <div class="pb-part-kicker">PART 04 · AUTHENTICITY & ARCHITECTURAL ARCHIVE</div>
-            <div class="pb-part-title">四、园区十处地标“真迹 vs 当代营造”透明档案</div>
-          </div>
-          ${atlasHtml}
-          <div class="pb-box pb-box-thesis" style="margin-top:4mm;">
-            <strong>建筑史评议 · 松江“绞圈房子”与徽派风貌之争：</strong>松江及上海郊区传统民居以“绞圈房子”为主流，多呈口字或日字合院布局，采用圆弧起翘的观音兜山墙、砖雕仪门、天井与蚌壳窗，乃近代里弄石库门的本土源头之一。广富林遗址公园则大面积采用了皖南徽派马头墙语汇，并从安徽歙县迁建了“明代高房”。展陈解说如实标出建筑原址、迁建年份与风格归属，即可避免游览误读。
-          </div>
+            <div style="border-top:0.7pt solid #D9CEBA;padding-top:7mm;margin-top:2mm;">
+              <h2 class="bp-calli" style="font-size:19pt;margin-bottom:2mm;">史实与传说</h2>
+              <p style="font-size:8.6pt;color:#556268;font-family:var(--font-sans);">六级事实属性，贯穿全书；正文中的每一则史实均以此标明证据来历。</p>
+              <div class="bp-legend-grid">
+                <div class="bp-legend-item"><span class="bp-b bp-b-arch">考古实证</span><span>经科学发掘出土、可直接验证的遗存。</span></div>
+                <div class="bp-legend-item"><span class="bp-b bp-b-geo">地质实证</span><span>地层、微体化石与植硅体等检测证据。</span></div>
+                <div class="bp-legend-item"><span class="bp-b bp-b-doc">文献记载</span><span>正史、方志、文集等历史文献的记述。</span></div>
+                <div class="bp-legend-item"><span class="bp-b bp-b-hypo">学界假说</span><span>依据现有证据提出、尚待验证的推断。</span></div>
+                <div class="bp-legend-item"><span class="bp-b bp-b-legend">民间传说</span><span>口耳相传的地方掌故，早期文献无载。</span></div>
+                <div class="bp-legend-item"><span class="bp-b bp-b-modern">当代营造</span><span>当代新建、迁建或复原的建筑与景观。</span></div>
+              </div>
+            </div>
+            <div class="bp-pagenum">3</div>
+          </section>
 
-          <div class="pb-part-head">
-            <div class="pb-part-kicker">PART 05 · EVIDENCE-BASED Q&A</div>
-            <div class="pb-part-title">五、广富林文史实证十六问</div>
-          </div>
-          <div class="pb-qa-grid">${qaHtml}</div>
+          ${storyPages}
+          ${strataOverviewPage}
+          ${strataDetailPages}
+          ${tlPages}
+          ${chapterPages}
+          ${atlasPages}
+          ${qaPages}
+          ${colophonPage}
         `;
         printBookBuilt = true;
       }
